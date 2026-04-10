@@ -2,7 +2,9 @@ import { QuoteItem } from "@/pages/Home";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Trash2, Calculator, ArrowRight, FileText } from "lucide-react";
+import { Trash2, Calculator, ArrowRight, FileText, CheckCircle2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -20,7 +22,30 @@ interface QuoteCalculatorProps {
 }
 
 export function QuoteCalculator({ items, onUpdateQuantity, onRemoveItem, isOpen, onOpenChange }: QuoteCalculatorProps) {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const estimatedTotal = items.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+
+  const handleRequestQuote = () => {
+    if (items.length === 0) return;
+    
+    setIsSubmitting(true);
+    
+    // Simulate API call for formal quote request
+    setTimeout(() => {
+      setIsSubmitting(false);
+      onOpenChange(false);
+      
+      // Clear items after successful submission (in a real app this would clear the context state)
+      // For this mockup, we'll just show the success toast
+      toast({
+        title: "Quote Request Sent Successfully!",
+        description: "A Steelpower USA representative will contact you within 24 hours with your formal pricing.",
+        duration: 5000,
+        className: "bg-green-50 border-green-200",
+      });
+    }, 1500);
+  };
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -76,9 +101,20 @@ export function QuoteCalculator({ items, onUpdateQuantity, onRemoveItem, isOpen,
             <p className="text-xs text-muted-foreground mb-6 bg-muted p-2 rounded">
               * Estimate only. Final pricing depends on project specifics, fabrication, and volume.
             </p>
-            <Button className="w-full font-bold uppercase tracking-wider gap-2 group h-14 text-base" size="lg">
-              Request Formal Quote
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <Button 
+              className="w-full font-bold uppercase tracking-wider gap-2 group h-14 text-base" 
+              size="lg"
+              onClick={handleRequestQuote}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>Processing...</>
+              ) : (
+                <>
+                  Request Formal Quote
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </>
+              )}
             </Button>
           </div>
         )}
