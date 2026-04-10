@@ -12,6 +12,7 @@ export interface QuoteItem {
 
 export default function Home() {
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
 
   const addToQuote = (product: Product, quantity: number) => {
     setQuoteItems(prev => {
@@ -21,6 +22,8 @@ export default function Home() {
       }
       return [...prev, { product, quantity }];
     });
+    // Automatically open the quote builder when an item is added
+    setIsQuoteOpen(true);
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
@@ -33,7 +36,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans bg-background">
-      <Navbar quoteItemCount={quoteItems.reduce((acc, curr) => acc + curr.quantity, 0)} />
+      <Navbar 
+        quoteItemCount={quoteItems.reduce((acc, curr) => acc + curr.quantity, 0)} 
+        onQuoteClick={() => setIsQuoteOpen(true)}
+      />
       <main className="flex-grow">
         {/* Main Hero Header */}
         <div className="bg-primary py-12 md:py-16 mb-8 md:mb-16">
@@ -47,8 +53,8 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="container mx-auto px-4 md:px-6 flex flex-col lg:flex-row gap-8 pb-24">
-          <div className="lg:w-3/4 space-y-16 md:space-y-24">
+        <div className="container mx-auto px-4 md:px-6 pb-24">
+          <div className="space-y-16 md:space-y-24 max-w-7xl mx-auto">
             {categories.map(cat => (
               <section key={cat.id} id={`category-${cat.id}`} className="scroll-mt-28">
                 {/* Category Banner */}
@@ -79,19 +85,18 @@ export default function Home() {
               </section>
             ))}
           </div>
-          
-          <div className="lg:w-1/4 relative">
-            <div className="sticky top-28">
-              <QuoteCalculator 
-                items={quoteItems} 
-                onUpdateQuantity={updateQuantity} 
-                onRemoveItem={removeItem} 
-              />
-            </div>
-          </div>
         </div>
       </main>
       <Footer />
+      
+      {/* Slide-out Quote Calculator */}
+      <QuoteCalculator 
+        items={quoteItems} 
+        onUpdateQuantity={updateQuantity} 
+        onRemoveItem={removeItem} 
+        isOpen={isQuoteOpen}
+        onOpenChange={setIsQuoteOpen}
+      />
     </div>
   );
 }

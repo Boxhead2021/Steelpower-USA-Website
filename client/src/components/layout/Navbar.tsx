@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/data/products";
 
-export function Navbar({ quoteItemCount = 0 }: { quoteItemCount?: number }) {
+export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: number, onQuoteClick?: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -31,7 +31,11 @@ export function Navbar({ quoteItemCount = 0 }: { quoteItemCount?: number }) {
             <a href="#contact" className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white mr-4">
               Contact
             </a>
-            <Button variant="secondary" className="gap-2 font-bold uppercase relative text-primary">
+            <Button 
+              variant="secondary" 
+              className="gap-2 font-bold uppercase relative text-primary"
+              onClick={onQuoteClick}
+            >
               <FileText className="h-4 w-4" /> 
               My Quote
               {quoteItemCount > 0 && (
@@ -44,7 +48,12 @@ export function Navbar({ quoteItemCount = 0 }: { quoteItemCount?: number }) {
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-4 xl:hidden">
-            <Button variant="secondary" size="icon" className="relative text-primary">
+            <Button 
+              variant="secondary" 
+              size="icon" 
+              className="relative text-primary"
+              onClick={onQuoteClick}
+            >
               <FileText className="h-4 w-4" />
               {quoteItemCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">
