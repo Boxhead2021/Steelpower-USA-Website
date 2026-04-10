@@ -34,8 +34,8 @@
 
 :root {
   /* Industrial Color Palette */
-  /* Steel Blue Primary */
-  --primary: 215 80% 35%; 
+  /* Steel Metal Primary (Dark Grey/Silver) */
+  --primary: 215 15% 25%; 
   --primary-foreground: 0 0% 100%;
 
   /* Safety Orange Accent - Used for CTAs */
@@ -56,14 +56,14 @@
   --muted-foreground: 215 20% 40%;
 
   --accent: 210 20% 94%;
-  --accent-foreground: 215 80% 35%;
+  --accent-foreground: 215 15% 25%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
   --border: 215 20% 85%;
   --input: 215 20% 85%;
-  --ring: 215 80% 35%;
+  --ring: 215 15% 25%;
 
   --radius: 0.25rem; /* Sharper corners for industrial feel */
 }
@@ -78,7 +78,7 @@
   --popover: 215 40% 12%;
   --popover-foreground: 210 20% 98%;
 
-  --primary: 215 80% 45%;
+  --primary: 215 15% 45%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 25 95% 55%;
@@ -95,7 +95,7 @@
 
   --border: 215 30% 20%;
   --input: 215 30% 20%;
-  --ring: 215 80% 45%;
+  --ring: 215 15% 45%;
 }
 
 @layer base {
