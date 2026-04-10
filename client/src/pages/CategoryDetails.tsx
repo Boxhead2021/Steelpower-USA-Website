@@ -1,4 +1,4 @@
-import { useParams, Link } from "wouter";
+import { Link } from "wouter";
 import { categories } from "@/data/products";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,8 +8,7 @@ import { useQuote } from "@/context/QuoteContext";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import NotFound from "./not-found";
 
-export default function CategoryDetails() {
-  const params = useParams();
+export default function CategoryDetails({ params }: { params?: { id: string } }) {
   const id = params?.id;
   const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
 

@@ -14,15 +14,10 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
 
-  // Get two featured products from each category
+  // Get exactly 8 featured products to perfectly fill a 4-column grid (2 rows)
   const featuredProducts = useMemo(() => {
-    const featured: Product[] = [];
-    categories.forEach(cat => {
-      const catProducts = products.filter(p => p.categoryId === cat.id);
-      if (catProducts.length > 0) featured.push(catProducts[0]);
-      if (catProducts.length > 1) featured.push(catProducts[1]);
-    });
-    return featured;
+    // We can just pick the first 8 products, or select specific ones
+    return products.slice(0, 8);
   }, []);
 
   // Filter products based on search query
@@ -159,8 +154,8 @@ export default function Home() {
                 </section>
 
                 {/* Featured Products Section */}
-                <section>
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <section className="bg-muted/10 py-16 px-4 md:px-8 rounded-3xl border border-border shadow-sm">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 max-w-7xl mx-auto">
                     <div>
                       <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-2">
                         Featured Products
@@ -169,11 +164,13 @@ export default function Home() {
                     </div>
                     <div className="h-1 w-24 md:w-32 bg-secondary rounded-full" />
                   </div>
-                  <ProductGrid products={featuredProducts} onAddToQuote={addToQuote} />
+                  <div className="max-w-7xl mx-auto">
+                    <ProductGrid products={featuredProducts} onAddToQuote={addToQuote} />
+                  </div>
                 </section>
 
                 {/* Category Grid Section */}
-                <section>
+                <section className="py-8 max-w-7xl mx-auto w-full">
                   <div className="flex flex-col items-center text-center mb-12">
                     <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-4">
                       Explore All Categories
@@ -228,6 +225,139 @@ export default function Home() {
                     >
                       Request a Delivery Quote
                     </a>
+                  </div>
+                </section>
+
+                {/* Map Location & Service Area Section */}
+                <section className="bg-primary text-primary-foreground rounded-2xl overflow-hidden shadow-xl border border-border/20">
+                  <div className="grid grid-cols-1 lg:grid-cols-2">
+                    <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                      <div className="inline-flex items-center gap-2 bg-secondary/20 text-secondary px-3 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 w-fit">
+                        <MapPin className="w-4 h-4" /> Service Area
+                      </div>
+                      <h2 className="text-3xl md:text-4xl font-heading font-bold uppercase tracking-tight mb-4">
+                        Headquartered in Miami, Serving All of South Florida
+                      </h2>
+                      <p className="text-lg text-white/80 leading-relaxed mb-8">
+                        Our state-of-the-art manufacturing facility is strategically located to provide rapid fulfillment to construction sites and distributor warehouses across the tri-county area.
+                      </p>
+                      
+                      <div className="space-y-6 mb-8">
+                        <div className="flex items-start gap-4">
+                          <div className="bg-white/10 p-3 rounded-lg shrink-0">
+                            <MapPin className="w-6 h-6 text-secondary" />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-lg uppercase tracking-wider">Manufacturing Facility</h4>
+                            <p className="text-white/70">1234 Steelpower Way<br/>Miami, FL 33142</p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-4">
+                          <div className="bg-white/10 p-3 rounded-lg shrink-0">
+                            <Truck className="w-6 h-6 text-secondary" />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-lg uppercase tracking-wider">Daily Delivery Routes</h4>
+                            <p className="text-white/70">Miami-Dade • Broward • Palm Beach</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Map Visual Representation */}
+                    <div className="bg-muted relative min-h-[400px] lg:min-h-full w-full overflow-hidden border-t lg:border-t-0 lg:border-l border-white/10">
+                      <div className="absolute inset-0 bg-primary/20 mix-blend-multiply z-10" />
+                      {/* Stylized Map Background */}
+                      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-40 grayscale" />
+                      
+                      {/* Map Pins */}
+                      <div className="absolute z-20 inset-0 flex items-center justify-center">
+                        <div className="relative w-full max-w-sm aspect-square">
+                          {/* Miami HQ */}
+                          <div className="absolute bottom-[20%] left-[30%] flex flex-col items-center animate-pulse">
+                            <div className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded shadow-lg mb-1 whitespace-nowrap">HQ Facility</div>
+                            <MapPin className="w-10 h-10 text-secondary fill-secondary/20" />
+                            <div className="w-4 h-1 bg-black/50 blur-sm rounded-full mt-1" />
+                          </div>
+                          {/* Delivery Nodes */}
+                          <MapPin className="absolute top-[40%] left-[45%] w-6 h-6 text-white drop-shadow-lg" />
+                          <MapPin className="absolute top-[20%] right-[30%] w-6 h-6 text-white drop-shadow-lg" />
+                          <MapPin className="absolute bottom-[40%] right-[40%] w-6 h-6 text-white drop-shadow-lg" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Reviews Carousel Section */}
+                <section className="py-12 relative">
+                  <div className="absolute inset-0 bg-secondary/5 rounded-3xl -skew-y-2 transform origin-bottom-left" />
+                  <div className="relative z-10">
+                    <div className="flex flex-col items-center text-center mb-12">
+                      <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-2">
+                        Client Success
+                      </div>
+                      <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-4">
+                        Trusted by Local Contractors
+                      </h2>
+                      <div className="h-1 w-24 bg-secondary rounded-full mb-6" />
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-4 md:px-0">
+                      {/* Review 1 */}
+                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
+                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
+                        <div className="flex gap-1 text-secondary mb-4">
+                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
+                        </div>
+                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
+                          "Steelpower's Durafence extrusions are perfectly straight and the powder coating is flawless. Their delivery times have kept my residential projects running ahead of schedule."
+                        </p>
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">MR</div>
+                          <div>
+                            <h4 className="font-bold text-foreground">Mark Ramirez</h4>
+                            <p className="text-sm text-muted-foreground">Premier Fencing & Gates</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Review 2 */}
+                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
+                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
+                        <div className="flex gap-1 text-secondary mb-4">
+                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
+                        </div>
+                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
+                          "The precision of their metal roofing panels makes installation a breeze. The quote calculator on their site is incredibly accurate for estimating our material needs."
+                        </p>
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">DT</div>
+                          <div>
+                            <h4 className="font-bold text-foreground">David Thompson</h4>
+                            <p className="text-sm text-muted-foreground">Coastal Roofing Solutions</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Review 3 */}
+                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
+                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
+                        <div className="flex gap-1 text-secondary mb-4">
+                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
+                        </div>
+                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
+                          "We've shifted all our aluminum extrusion sourcing to Steelpower USA. The quality matches national brands but with local support and zero freight delays."
+                        </p>
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">SJ</div>
+                          <div>
+                            <h4 className="font-bold text-foreground">Sarah Jenkins</h4>
+                            <p className="text-sm text-muted-foreground">Architectural Metals Inc.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </section>
 
