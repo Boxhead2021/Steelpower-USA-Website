@@ -21,9 +21,13 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
           {/* Desktop Nav */}
           <div className="hidden xl:flex items-center gap-6 flex-wrap justify-center flex-1 px-4">
             {categories.map(cat => (
-              <a key={cat.id} href={`#category-${cat.id}`} className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap">
+              <Link 
+                key={cat.id} 
+                href={`/category/${cat.id}`}
+                className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap"
+              >
                 {cat.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -73,9 +77,14 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
         <div className="xl:hidden border-t border-primary-foreground/10 bg-primary absolute w-full top-20 shadow-xl z-40 max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
             {categories.map(cat => (
-              <a key={cat.id} href={`#category-${cat.id}`} className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white border-b border-white/5" onClick={() => setIsOpen(false)}>
+              <Link 
+                key={cat.id} 
+                href={`/category/${cat.id}`}
+                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white border-b border-white/5 block" 
+                onClick={() => setIsOpen(false)}
+              >
                 {cat.name}
-              </a>
+              </Link>
             ))}
             <a href="#contact" className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white" onClick={() => setIsOpen(false)}>
               Contact

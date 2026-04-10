@@ -45,7 +45,7 @@ export default function ProductDetails() {
                 <ArrowLeft className="w-4 h-4 mr-1" /> Back to Catalog
               </Link>
               <ChevronRight className="w-4 h-4" />
-              <Link href={`/#category-${category?.id}`} className="hover:text-primary transition-colors">
+              <Link href={`/category/${category?.id}`} className="hover:text-primary transition-colors">
                 {category?.name}
               </Link>
               <ChevronRight className="w-4 h-4" />
