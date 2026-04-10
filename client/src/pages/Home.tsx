@@ -3,38 +3,14 @@ import { Footer } from "@/components/layout/Footer";
 import { ProductGrid } from "@/components/sections/ProductGrid";
 import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
 import { useState, useMemo } from "react";
-import { Product, categories, products } from "@/data/products";
+import { categories, products } from "@/data/products";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
-
-export interface QuoteItem {
-  product: Product;
-  quantity: number;
-}
+import { useQuote } from "@/context/QuoteContext";
 
 export default function Home() {
-  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
-  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
   const [searchQuery, setSearchQuery] = useState("");
-
-  const addToQuote = (product: Product, quantity: number) => {
-    setQuoteItems(prev => {
-      const existing = prev.find(item => item.product.id === product.id);
-      if (existing) {
-        return prev.map(item => item.product.id === product.id ? { ...item, quantity: item.quantity + quantity } : item);
-      }
-      return [...prev, { product, quantity }];
-    });
-    setIsQuoteOpen(true);
-  };
-
-  const updateQuantity = (productId: string, quantity: number) => {
-    setQuoteItems(prev => prev.map(item => item.product.id === productId ? { ...item, quantity } : item));
-  };
-
-  const removeItem = (productId: string) => {
-    setQuoteItems(prev => prev.filter(item => item.product.id !== productId));
-  };
 
   // Filter products based on search query
   const filteredProducts = useMemo(() => {
