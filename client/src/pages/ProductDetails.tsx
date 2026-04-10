@@ -11,7 +11,8 @@ import { ArrowLeft, Ruler, FileText, ChevronRight } from "lucide-react";
 import NotFound from "./not-found";
 
 export default function ProductDetails() {
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id;
   const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
   const [quantity, setQuantity] = useState<string>("1");
 

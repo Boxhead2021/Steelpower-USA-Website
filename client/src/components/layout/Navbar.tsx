@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Menu, X, Hammer, FileText } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +6,7 @@ import { categories } from "@/data/products";
 
 export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: number, onQuoteClick?: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/10 bg-primary text-primary-foreground backdrop-blur-sm">
@@ -24,7 +25,7 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
               <Link 
                 key={cat.id} 
                 href={`/category/${cat.id}`}
-                className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap"
+                className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer"
               >
                 {cat.name}
               </Link>
@@ -80,8 +81,8 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
               <Link 
                 key={cat.id} 
                 href={`/category/${cat.id}`}
-                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white border-b border-white/5 block" 
                 onClick={() => setIsOpen(false)}
+                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white border-b border-white/5 block cursor-pointer" 
               >
                 {cat.name}
               </Link>

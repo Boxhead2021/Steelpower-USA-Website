@@ -9,7 +9,8 @@ import { ArrowLeft, ChevronRight } from "lucide-react";
 import NotFound from "./not-found";
 
 export default function CategoryDetails() {
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id;
   const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
 
   const category = categories.find(c => c.id === id);
