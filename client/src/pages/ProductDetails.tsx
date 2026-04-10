@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useParams } from "wouter";
 import { products, categories } from "@/data/products";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,8 +10,9 @@ import { useState } from "react";
 import { ArrowLeft, Ruler, FileText, ChevronRight } from "lucide-react";
 import NotFound from "./not-found";
 
-export default function ProductDetails({ params }: { params?: { id: string } }) {
-  const id = params?.id;
+export default function ProductDetails(props: { params?: { id?: string } }) {
+  const hookParams = useParams<{ id: string }>();
+  const id = props.params?.id || hookParams?.id;
   const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
   const [quantity, setQuantity] = useState<string>("1");
 

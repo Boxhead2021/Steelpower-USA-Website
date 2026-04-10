@@ -1,7 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function NotFound() {
+  const [loc] = useLocation();
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
       <Card className="w-full max-w-md mx-4">
@@ -13,6 +15,8 @@ export default function NotFound() {
 
           <p className="mt-4 text-sm text-gray-600">
             Did you forget to add the page to the router?
+            <br />
+            <strong>Current location:</strong> {loc}
           </p>
         </CardContent>
       </Card>
