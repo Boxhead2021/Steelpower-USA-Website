@@ -1,374 +1,271 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ProductGrid } from "@/components/sections/ProductGrid";
 import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
 import { useState, useMemo } from "react";
-import { categories, products, Product } from "@/data/products";
+import { categories, products } from "@/data/products";
 import { Input } from "@/components/ui/input";
-import { Search, ArrowRight, Truck, MapPin, Factory, ShieldCheck } from "lucide-react";
+import { Search, ChevronRight, Menu, Package, FileText, Wrench, Calculator } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
-import { useLocation, Link } from "wouter";
+import { Link } from "wouter";
 
 export default function Home() {
-  const { quoteItems, isQuoteOpen, setIsQuoteOpen, updateQuantity, removeItem, addToQuote } = useQuote();
+  const { quoteItems, isQuoteOpen, setIsQuoteOpen, addToQuote, updateQuantity, removeItem } = useQuote();
   const [searchQuery, setSearchQuery] = useState("");
-  const [, setLocation] = useLocation();
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
-  // Get exactly 8 featured products to perfectly fill a 4-column grid (2 rows)
-  const featuredProducts = useMemo(() => {
-    // We can just pick the first 8 products, or select specific ones
-    return products.slice(0, 8);
-  }, []);
-
-  // Filter products based on search query
-  const filteredProducts = useMemo(() => {
-    if (!searchQuery.trim()) return null;
-    const query = searchQuery.toLowerCase();
-    return products.filter(p => 
-      p.name.toLowerCase().includes(query) || 
-      p.description.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
+  // Filter products based on search query and active category
+  const displayedProducts = useMemo(() => {
+    let result = products;
+    
+    if (activeCategory) {
+      result = result.filter(p => p.categoryId === activeCategory);
+    }
+    
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(p => 
+        p.name.toLowerCase().includes(query) || 
+        p.description.toLowerCase().includes(query) ||
+        p.id.toLowerCase().includes(query)
+      );
+    }
+    
+    return result;
+  }, [searchQuery, activeCategory]);
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-background">
+    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
       <Navbar 
         quoteItemCount={quoteItems.reduce((acc, curr) => acc + curr.quantity, 0)} 
         onQuoteClick={() => setIsQuoteOpen(true)}
       />
-      <main className="flex-grow">
-        {/* Main Hero Header with Background Image */}
-        <div className="relative py-16 md:py-24 mb-8 md:mb-12 overflow-hidden border-b border-border">
-          <div className="absolute inset-0">
-            <img 
-              src="/images/product-durafence.png" 
-              alt="Steelpower USA Products" 
-              className="w-full h-full object-cover object-center" 
-            />
-            <div className="absolute inset-0 bg-primary/90 mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/95" />
-          </div>
-          
-          <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold uppercase tracking-tighter text-white mb-6 drop-shadow-md">
-              Product <span className="text-secondary">Catalog</span>
-            </h1>
-            <p className="text-xl text-white/90 max-w-3xl mb-10 font-medium drop-shadow">
-              Browse our comprehensive selection of architectural aluminum products. Add items to your quote to calculate material requirements based on your project measurements.
-            </p>
+      
+      <main className="flex-grow flex flex-col">
+        {/* Search & Banner Bar */}
+        <div className="bg-primary text-white py-4 px-4 sticky top-16 z-30 shadow-md">
+          <div className="container mx-auto flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div className="flex items-center gap-2 font-bold whitespace-nowrap hidden lg:flex">
+              <span className="bg-secondary text-primary px-2 py-1 rounded text-xs uppercase">Pro</span>
+              Contractor Supply Portal
+            </div>
             
-            {/* Search Bar */}
-            <div className="w-full max-w-2xl relative">
-              <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                <Search className="h-6 w-6 text-muted-foreground" />
-              </div>
+            <div className="w-full md:max-w-2xl relative">
               <Input 
                 type="text"
-                placeholder="Search products by name or description..."
+                placeholder="Search by product name, ID, or description..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-16 pl-14 pr-4 rounded-xl border-2 border-border/50 bg-background/95 backdrop-blur-md text-lg shadow-xl focus-visible:ring-secondary focus-visible:border-secondary transition-all"
+                className="w-full h-12 pl-12 pr-4 rounded bg-white text-gray-900 font-medium text-lg border-2 border-transparent focus-visible:ring-0 focus-visible:border-secondary transition-all shadow-inner"
               />
+              <div className="absolute inset-y-0 left-0 w-12 flex items-center justify-center bg-gray-100 rounded-l border-r border-gray-200">
+                <Search className="h-5 w-5 text-gray-500" />
+              </div>
+            </div>
+            
+            <div className="flex gap-4 w-full md:w-auto justify-between md:justify-end">
+              <button 
+                onClick={() => setIsQuoteOpen(true)}
+                className="flex items-center gap-2 font-bold hover:text-secondary transition-colors"
+              >
+                <FileText className="h-5 w-5" /> Quick Quote
+              </button>
             </div>
           </div>
         </div>
-        
-        <div className="container mx-auto px-4 md:px-6 pb-24">
-          <div className="max-w-7xl mx-auto">
-            {filteredProducts ? (
-              /* Search Results View */
-              <section className="scroll-mt-28">
-                <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-                  <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground uppercase tracking-wider">
-                    Search Results
-                  </h2>
-                  <span className="bg-secondary/20 text-secondary px-3 py-1 rounded-full text-sm font-bold">
-                    {filteredProducts.length} found
-                  </span>
+
+        <div className="container mx-auto px-4 py-6 flex-grow flex flex-col lg:flex-row gap-6">
+          {/* Left Sidebar - Categories (Desktop) */}
+          <aside className="hidden lg:block w-64 shrink-0">
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden sticky top-40">
+              <div className="bg-gray-100 p-4 border-b border-gray-200 flex items-center gap-2">
+                <Menu className="h-5 w-5 text-primary" />
+                <h2 className="font-bold text-gray-800 uppercase tracking-wider text-sm">Shop Departments</h2>
+              </div>
+              <nav className="flex flex-col">
+                <button
+                  onClick={() => setActiveCategory(null)}
+                  className={`text-left px-4 py-3 text-sm font-medium hover:bg-gray-50 transition-colors border-l-4 ${!activeCategory ? 'border-secondary bg-gray-50 text-primary font-bold' : 'border-transparent text-gray-600'}`}
+                >
+                  All Products
+                </button>
+                {categories.map(cat => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`text-left px-4 py-3 text-sm font-medium hover:bg-gray-50 transition-colors border-l-4 flex justify-between items-center ${activeCategory === cat.id ? 'border-secondary bg-gray-50 text-primary font-bold' : 'border-transparent text-gray-600'}`}
+                  >
+                    <span className="truncate pr-2">{cat.name}</span>
+                    <ChevronRight className="h-4 w-4 text-gray-400 shrink-0" />
+                  </button>
+                ))}
+              </nav>
+            </div>
+            
+            {/* Quick Links */}
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 mt-6 p-4">
+              <h3 className="font-bold text-gray-800 mb-3 text-sm uppercase tracking-wider">Contractor Tools</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a href="#" className="flex items-center gap-2 text-sm text-primary hover:text-secondary hover:underline py-1">
+                    <Calculator className="h-4 w-4" /> Material Estimator
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center gap-2 text-sm text-primary hover:text-secondary hover:underline py-1">
+                    <Package className="h-4 w-4" /> Volume Discounts
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center gap-2 text-sm text-primary hover:text-secondary hover:underline py-1">
+                    <Wrench className="h-4 w-4" /> Installation Guides
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          {/* Main Content Area */}
+          <div className="flex-grow flex flex-col">
+            
+            {/* Mobile Category Select */}
+            <div className="lg:hidden mb-6 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setActiveCategory(null)}
+                  className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border ${!activeCategory ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-300'}`}
+                >
+                  All Products
+                </button>
+                {categories.map(cat => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border ${activeCategory === cat.id ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-300'}`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Top Categories Grid (Only show when not searching and no active category) */}
+            {!searchQuery && !activeCategory && (
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold text-gray-800">Featured Categories</h2>
                 </div>
-                
-                {filteredProducts.length > 0 ? (
-                  <ProductGrid products={filteredProducts} onAddToQuote={addToQuote} />
-                ) : (
-                  <div className="text-center py-20 bg-muted/30 rounded-xl border border-border">
-                    <Search className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                    <h3 className="text-xl font-bold uppercase text-foreground mb-2">No products found</h3>
-                    <p className="text-muted-foreground">We couldn't find any products matching "{searchQuery}"</p>
-                  </div>
-                )}
-              </section>
-            ) : (
-              /* Default Home View */
-              <div className="space-y-24">
-                
-                {/* Manufacturer & Delivery Info Section */}
-                <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-muted/30 rounded-2xl p-8 md:p-12 border border-border/50 shadow-sm">
-                  <div className="space-y-6">
-                    <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-3 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-2">
-                      <Factory className="w-4 h-4" /> Direct from Manufacturer
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-tight">
-                      South Florida's Premier Steel & Aluminum Fabricator
-                    </h2>
-                    <p className="text-lg text-muted-foreground leading-relaxed">
-                      At Steelpower USA, we control the entire manufacturing process to guarantee exceptional quality, precise tolerances, and competitive pricing for distributors and contractors. 
-                    </p>
-                    <ul className="space-y-4 pt-2">
-                      <li className="flex items-start gap-3">
-                        <ShieldCheck className="w-6 h-6 text-secondary shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="block text-foreground uppercase tracking-wider text-sm">Premium Materials</strong>
-                          <span className="text-muted-foreground text-sm">Architectural grade aluminum built to withstand Florida's harsh climate.</span>
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <MapPin className="w-6 h-6 text-secondary shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="block text-foreground uppercase tracking-wider text-sm">Local Manufacturing</strong>
-                          <span className="text-muted-foreground text-sm">Proudly fabricated in South Florida for faster turnaround times.</span>
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <Truck className="w-6 h-6 text-secondary shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="block text-foreground uppercase tracking-wider text-sm">South Florida Delivery</strong>
-                          <span className="text-muted-foreground text-sm">We deliver directly to your job site or warehouse across the entire South Florida region.</span>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="relative h-[400px] rounded-xl overflow-hidden shadow-lg border border-border group">
-                    <img 
-                      src="/images/product-durafence.png" 
-                      alt="Manufacturing Facility" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-primary/80 to-transparent" />
-                    <div className="absolute bottom-0 left-0 p-8">
-                      <div className="bg-background/95 backdrop-blur shadow-lg rounded-lg p-6 max-w-sm border-l-4 border-secondary">
-                        <h3 className="font-heading font-bold text-xl uppercase mb-2">Fast Fulfillment</h3>
-                        <p className="text-sm text-muted-foreground">Skip the middleman. Order direct from our South Florida facility for priority production and delivery.</p>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* Featured Products Section */}
-                <section className="bg-muted/10 py-16 px-4 md:px-8 rounded-3xl border border-border shadow-sm">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 max-w-7xl mx-auto">
-                    <div>
-                      <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-2">
-                        Featured Products
-                      </h2>
-                      <p className="text-muted-foreground text-lg">Top-rated selections across our product lines</p>
-                    </div>
-                    <div className="h-1 w-24 md:w-32 bg-secondary rounded-full" />
-                  </div>
-                  <div className="max-w-7xl mx-auto">
-                    <ProductGrid products={featuredProducts} onAddToQuote={addToQuote} />
-                  </div>
-                </section>
-
-                {/* Category Grid Section */}
-                <section className="py-8 max-w-7xl mx-auto w-full">
-                  <div className="flex flex-col items-center text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-4">
-                      Explore All Categories
-                    </h2>
-                    <div className="h-1 w-24 bg-secondary rounded-full" />
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {categories.map(cat => (
-                      <Link 
-                        key={cat.id} 
-                        href={`/category/${cat.id}`}
-                        className="relative h-80 w-full overflow-hidden rounded-xl shadow-lg border border-border group cursor-pointer block"
-                      >
-                        <div className="absolute inset-0">
-                          <img 
-                            src={cat.image} 
-                            alt={cat.name} 
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" 
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent" />
-                        </div>
-                        <div className="absolute inset-0 flex flex-col justify-end p-8">
-                          <h2 className="text-3xl md:text-4xl font-heading font-bold text-white uppercase tracking-wider mb-2 drop-shadow-md group-hover:text-secondary transition-colors">
-                            {cat.name}
-                          </h2>
-                          <p className="text-white/90 text-base font-medium drop-shadow mb-6 line-clamp-2">
-                            {cat.description}
-                          </p>
-                          <div className="flex items-center text-secondary font-bold uppercase tracking-wider text-sm">
-                            Explore Products <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-                
-                {/* Delivery Promo Banner */}
-                <section className="relative rounded-2xl overflow-hidden bg-primary py-16 px-8 text-center shadow-xl">
-                  <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-                  <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-                    <Truck className="w-16 h-16 text-secondary mb-6" />
-                    <h2 className="text-3xl md:text-5xl font-heading font-bold text-white uppercase tracking-tight mb-4">
-                      We Deliver Across South Florida
-                    </h2>
-                    <p className="text-xl text-white/80 font-medium mb-8">
-                      From Miami-Dade to Palm Beach and Broward counties. Fast, reliable delivery directly to your job site or facility.
-                    </p>
-                    <a 
-                      href="#contact"
-                      className="bg-secondary text-primary font-bold uppercase tracking-wider px-8 py-4 rounded-lg hover:bg-white hover:text-primary transition-all shadow-md"
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {categories.map(cat => (
+                    <Link 
+                      key={cat.id} 
+                      href={`/category/${cat.id}`}
+                      className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-md transition-shadow group flex flex-col h-full"
                     >
-                      Request a Delivery Quote
-                    </a>
-                  </div>
-                </section>
-
-                {/* Map Location & Service Area Section */}
-                <section className="bg-primary text-primary-foreground rounded-2xl overflow-hidden shadow-xl border border-border/20">
-                  <div className="grid grid-cols-1 lg:grid-cols-2">
-                    <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
-                      <div className="inline-flex items-center gap-2 bg-secondary/20 text-secondary px-3 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 w-fit">
-                        <MapPin className="w-4 h-4" /> Service Area
+                      <div className="aspect-square p-4 bg-gray-50 flex items-center justify-center border-b border-gray-100">
+                        <img 
+                          src={cat.image} 
+                          alt={cat.name} 
+                          className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" 
+                        />
                       </div>
-                      <h2 className="text-3xl md:text-4xl font-heading font-bold uppercase tracking-tight mb-4">
-                        Headquartered in Miami, Serving All of South Florida
-                      </h2>
-                      <p className="text-lg text-white/80 leading-relaxed mb-8">
-                        Our state-of-the-art manufacturing facility is strategically located to provide rapid fulfillment to construction sites and distributor warehouses across the tri-county area.
-                      </p>
-                      
-                      <div className="space-y-6 mb-8">
-                        <div className="flex items-start gap-4">
-                          <div className="bg-white/10 p-3 rounded-lg shrink-0">
-                            <MapPin className="w-6 h-6 text-secondary" />
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-lg uppercase tracking-wider">Manufacturing Facility</h4>
-                            <p className="text-white/70">1234 Steelpower Way<br/>Miami, FL 33142</p>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                          <div className="bg-white/10 p-3 rounded-lg shrink-0">
-                            <Truck className="w-6 h-6 text-secondary" />
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-lg uppercase tracking-wider">Daily Delivery Routes</h4>
-                            <p className="text-white/70">Miami-Dade • Broward • Palm Beach</p>
-                          </div>
-                        </div>
+                      <div className="p-3 text-center flex-grow flex flex-col justify-center">
+                        <h3 className="font-bold text-gray-800 text-sm group-hover:text-primary transition-colors line-clamp-2">
+                          {cat.name}
+                        </h3>
                       </div>
-                    </div>
-                    
-                    {/* Map Visual Representation */}
-                    <div className="bg-muted relative min-h-[400px] lg:min-h-full w-full overflow-hidden border-t lg:border-t-0 lg:border-l border-white/10">
-                      <div className="absolute inset-0 bg-primary/20 mix-blend-multiply z-10" />
-                      {/* Stylized Map Background */}
-                      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-40 grayscale" />
-                      
-                      {/* Map Pins */}
-                      <div className="absolute z-20 inset-0 flex items-center justify-center">
-                        <div className="relative w-full max-w-sm aspect-square">
-                          {/* Miami HQ */}
-                          <div className="absolute bottom-[20%] left-[30%] flex flex-col items-center animate-pulse">
-                            <div className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded shadow-lg mb-1 whitespace-nowrap">HQ Facility</div>
-                            <MapPin className="w-10 h-10 text-secondary fill-secondary/20" />
-                            <div className="w-4 h-1 bg-black/50 blur-sm rounded-full mt-1" />
-                          </div>
-                          {/* Delivery Nodes */}
-                          <MapPin className="absolute top-[40%] left-[45%] w-6 h-6 text-white drop-shadow-lg" />
-                          <MapPin className="absolute top-[20%] right-[30%] w-6 h-6 text-white drop-shadow-lg" />
-                          <MapPin className="absolute bottom-[40%] right-[40%] w-6 h-6 text-white drop-shadow-lg" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* Reviews Carousel Section */}
-                <section className="py-12 relative">
-                  <div className="absolute inset-0 bg-secondary/5 rounded-3xl -skew-y-2 transform origin-bottom-left" />
-                  <div className="relative z-10">
-                    <div className="flex flex-col items-center text-center mb-12">
-                      <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-2">
-                        Client Success
-                      </div>
-                      <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-wider mb-4">
-                        Trusted by Local Contractors
-                      </h2>
-                      <div className="h-1 w-24 bg-secondary rounded-full mb-6" />
-                    </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-4 md:px-0">
-                      {/* Review 1 */}
-                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
-                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
-                        <div className="flex gap-1 text-secondary mb-4">
-                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
-                        </div>
-                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
-                          "Steelpower's Durafence extrusions are perfectly straight and the powder coating is flawless. Their delivery times have kept my residential projects running ahead of schedule."
-                        </p>
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">MR</div>
-                          <div>
-                            <h4 className="font-bold text-foreground">Mark Ramirez</h4>
-                            <p className="text-sm text-muted-foreground">Premier Fencing & Gates</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Review 2 */}
-                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
-                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
-                        <div className="flex gap-1 text-secondary mb-4">
-                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
-                        </div>
-                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
-                          "The precision of their metal roofing panels makes installation a breeze. The quote calculator on their site is incredibly accurate for estimating our material needs."
-                        </p>
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">DT</div>
-                          <div>
-                            <h4 className="font-bold text-foreground">David Thompson</h4>
-                            <p className="text-sm text-muted-foreground">Coastal Roofing Solutions</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Review 3 */}
-                      <div className="bg-background rounded-xl p-8 border border-border shadow-sm hover:shadow-md transition-shadow relative">
-                        <div className="text-secondary text-4xl font-heading absolute top-6 right-6 opacity-30">"</div>
-                        <div className="flex gap-1 text-secondary mb-4">
-                          {[1,2,3,4,5].map(star => <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
-                        </div>
-                        <p className="text-muted-foreground italic mb-6 min-h-[100px]">
-                          "We've shifted all our aluminum extrusion sourcing to Steelpower USA. The quality matches national brands but with local support and zero freight delays."
-                        </p>
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">SJ</div>
-                          <div>
-                            <h4 className="font-bold text-foreground">Sarah Jenkins</h4>
-                            <p className="text-sm text-muted-foreground">Architectural Metals Inc.</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
+
+            {/* Product Grid Area */}
+            <div className="bg-white p-4 md:p-6 rounded-lg border border-gray-200 shadow-sm flex-grow">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <h2 className="text-xl font-bold text-gray-800">
+                  {searchQuery 
+                    ? `Search Results for "${searchQuery}"` 
+                    : activeCategory 
+                      ? categories.find(c => c.id === activeCategory)?.name 
+                      : "Recommended Products"
+                  }
+                </h2>
+                <span className="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded">
+                  {displayedProducts.length} Results
+                </span>
+              </div>
+
+              {displayedProducts.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+                  {displayedProducts.map(product => (
+                    <div key={product.id} className="group relative flex flex-col bg-white border border-gray-200 rounded-lg hover:border-primary hover:shadow-lg transition-all h-full overflow-hidden">
+                      <Link href={`/product/${product.id}`} className="absolute inset-0 z-0" aria-label={`View ${product.name}`} />
+                      
+                      {/* Product Image */}
+                      <div className="aspect-square w-full p-4 bg-white flex items-center justify-center">
+                        <img 
+                          src={product.image} 
+                          alt={product.name} 
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                        />
+                      </div>
+                      
+                      {/* Product Details */}
+                      <div className="p-4 flex flex-col flex-grow border-t border-gray-100">
+                        <div className="text-xs font-bold text-gray-500 mb-1 tracking-wide uppercase">
+                          Item #{product.id.toUpperCase()}
+                        </div>
+                        <h3 className="font-bold text-gray-800 text-lg leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors relative z-10">
+                          <Link href={`/product/${product.id}`}>{product.name}</Link>
+                        </h3>
+                        <p className="text-sm text-gray-500 line-clamp-2 mb-4 mt-auto">
+                          {product.description}
+                        </p>
+                        
+                        <div className="flex items-end justify-between mt-auto pt-4 border-t border-gray-100 relative z-10">
+                          <div>
+                            <div className="text-xs text-gray-500 font-medium mb-1">Your Price</div>
+                            <div className="font-bold text-2xl text-primary leading-none">
+                              ${product.price.toFixed(2)}
+                              <span className="text-sm text-gray-500 font-normal ml-1">/ {product.unit}</span>
+                            </div>
+                          </div>
+                          
+                          <button 
+                            onClick={(e) => {
+                              e.preventDefault();
+                              addToQuote(product, 1);
+                            }}
+                            className="bg-primary hover:bg-primary/90 text-white p-3 rounded shadow hover:shadow-md transition-all active:scale-95"
+                            aria-label="Add to Quote"
+                          >
+                            <FileText className="h-5 w-5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-20">
+                  <Search className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">No products found</h3>
+                  <p className="text-gray-500">Try adjusting your search or category filter</p>
+                  <button 
+                    onClick={() => { setSearchQuery(""); setActiveCategory(null); }}
+                    className="mt-6 text-primary font-bold hover:underline"
+                  >
+                    Clear all filters
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </main>
+      
       <Footer />
       
-      {/* Slide-out Quote Calculator */}
       <QuoteCalculator 
         items={quoteItems} 
         onUpdateQuantity={updateQuantity} 
