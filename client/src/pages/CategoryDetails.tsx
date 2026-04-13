@@ -184,7 +184,7 @@ export default function CategoryDetails() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/60" />
               </div>
-              <div className="absolute inset-0 flex flex-col justify-center container mx-auto px-4 md:px-6">
+              <div className="relative z-10 flex flex-col justify-center container mx-auto px-4 md:px-6">
                 <span className="inline-block bg-secondary text-primary font-bold text-sm uppercase px-4 py-1.5 rounded w-fit mb-6 tracking-wider shadow-sm">
                   Direct Manufacturer
                 </span>
