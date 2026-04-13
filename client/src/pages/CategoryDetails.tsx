@@ -54,8 +54,8 @@ export default function CategoryDetails() {
         <div className="relative h-64 md:h-80 w-full mb-12 overflow-hidden bg-primary group">
           <div className="absolute inset-0">
             <img 
-              src={category.image} 
-              alt={category.name} 
+              src={category.factoryImage || category.image} 
+              alt={`${category.name} Factory`} 
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-60 mix-blend-overlay" 
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent" />

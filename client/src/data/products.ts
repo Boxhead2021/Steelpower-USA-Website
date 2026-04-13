@@ -13,14 +13,15 @@ export interface Category {
   name: string;
   description: string;
   image: string;
+  factoryImage?: string;
 }
 
 export const categories: Category[] = [
-  { id: 'durafence', name: 'Metal Fence Products', description: 'Premium aluminum fencing systems', image: '/images/product-durafence.png' },
-  { id: 'metal-roof', name: 'Metal Roof Products', description: 'Durable and energy-efficient roofing', image: '/images/product-roof.png' },
-  { id: 'pergola', name: 'Pergola Equipment', description: 'Architectural aluminum pergolas', image: '/images/product-pergola.png' },
-  { id: 'gutters', name: 'Seamless Gutters', description: 'Custom-fit water management', image: '/images/product-gutters.png' },
-  { id: 'aluminum', name: 'Aluminum Profile', description: 'Structural and architectural extrusions', image: '/images/product-durafence.png' },
+  { id: 'durafence', name: 'Metal Fence Products', description: 'Premium aluminum fencing systems', image: '/images/product-durafence.png', factoryImage: '/images/fence-factory.png' },
+  { id: 'metal-roof', name: 'Metal Roof Products', description: 'Durable and energy-efficient roofing', image: '/images/product-roof.png', factoryImage: '/images/metal-roof-factory.png' },
+  { id: 'pergola', name: 'Pergola Equipment', description: 'Architectural aluminum pergolas', image: '/images/product-pergola.png', factoryImage: '/images/pergola-factory.png' },
+  { id: 'gutters', name: 'Seamless Gutters', description: 'Custom-fit water management', image: '/images/product-gutters.png', factoryImage: '/images/gutter-factory.png' },
+  { id: 'aluminum', name: 'Aluminum Profile', description: 'Structural and architectural extrusions', image: '/images/product-durafence.png', factoryImage: '/images/aluminum-factory.png' },
 ];
 
 export const products: Product[] = [

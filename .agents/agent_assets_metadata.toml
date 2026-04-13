@@ -6,3 +6,27 @@ id = "CJMKordiuBbaJEv4DLyeF"
 uri = "file://client/public/images/metal-roof-factory.png"
 type = "image"
 title = "Metal roof fabrication factory banner"
+
+[[generated]]
+id = "XlXHTMCjwcNUkLWdav2bW"
+uri = "file://client/public/images/fence-factory.png"
+type = "image"
+title = "Metal fence factory banner"
+
+[[generated]]
+id = "O2bxd1regqaFbVpi0rBqQ"
+uri = "file://client/public/images/pergola-factory.png"
+type = "image"
+title = "Pergola factory banner"
+
+[[generated]]
+id = "S8CJMY7my_AcJycM7F5L5"
+uri = "file://client/public/images/gutter-factory.png"
+type = "image"
+title = "Gutter factory banner"
+
+[[generated]]
+id = "sLROPDgMW1OY9RKZXUlta"
+uri = "file://client/public/images/aluminum-factory.png"
+type = "image"
+title = "Aluminum extrusion factory banner"
