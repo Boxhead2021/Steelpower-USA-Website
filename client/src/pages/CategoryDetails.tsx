@@ -75,8 +75,10 @@ export default function CategoryDetails() {
         
         <div className="container mx-auto px-4 md:px-6">
           <ProductGrid categoryId={category.id} onAddToQuote={addToQuote} />
+        </div>
 
-          {/* Conditional SEO Section for Metal Fence Category */}
+        {/* Conditional SEO Section for Metal Fence Category */}
+        <div className="container mx-auto px-4 md:px-6">
           {showMetalFenceSeo && (
             <div className="mt-20 mb-12 bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
               <div className="bg-primary text-white p-6">
@@ -168,107 +170,123 @@ export default function CategoryDetails() {
               </div>
             </div>
           )}
+        </div>
 
-          {/* Conditional SEO Section for Metal Roof Category */}
-          {showMetalRoofSeo && (
-            <div className="mt-20 mb-12 bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-              <div className="relative h-64 md:h-80 w-full bg-gray-900 overflow-hidden">
-                <div className="absolute inset-0">
-                  <img 
-                    src="/images/metal-roof-factory.png" 
-                    alt="Metal Roof Fabricators Miami" 
-                    className="w-full h-full object-cover object-center opacity-50"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/40" />
-                </div>
-                <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-12">
-                  <span className="inline-block bg-secondary text-primary font-bold text-xs uppercase px-3 py-1 rounded w-fit mb-4 tracking-wider">
-                    Direct Manufacturer
-                  </span>
-                  <h2 className="text-3xl md:text-5xl font-heading font-bold text-white uppercase tracking-tight max-w-2xl leading-tight">
-                    Premium Metal Roof Fabricators & Suppliers in Miami
-                  </h2>
-                  <p className="text-white/90 mt-4 max-w-xl text-lg font-medium">
-                    Cut out the middleman. We roll-form and fabricate standing seam and corrugated panels directly at our Miami facility.
-                  </p>
-                </div>
+        {/* Conditional SEO Section for Metal Roof Category */}
+        {showMetalRoofSeo && (
+          <div className="mt-20 w-full bg-white shadow-sm overflow-hidden border-t border-gray-200">
+            <div className="relative w-full py-24 md:py-32 bg-gray-900 overflow-hidden">
+              <div className="absolute inset-0">
+                <img 
+                  src="/images/metal-roof-factory.png" 
+                  alt="Metal Roof Fabricators Miami" 
+                  className="w-full h-full object-cover object-center opacity-50"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/60" />
               </div>
-              
-              <div className="p-6 md:p-8 bg-gray-50 border-b border-gray-200">
-                <div className="max-w-4xl mx-auto text-center">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 uppercase">Custom Roof Fabrication Quote</h3>
-                  <p className="text-gray-600 mb-8">
-                    Send us your project details, square footage, or upload your blueprints, and our estimating team will provide a comprehensive material takeoff and wholesale pricing quote.
-                  </p>
-                  
-                  <form className="bg-white p-8 rounded-xl shadow-md border border-gray-200 text-left max-w-2xl mx-auto" onSubmit={(e) => e.preventDefault()}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Company Name</label>
-                        <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="Contractor / Business Name" />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Contact Person</label>
-                        <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="Full Name" />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Phone</label>
-                        <input type="tel" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="(305) 555-0123" />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Email</label>
-                        <input type="email" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="email@company.com" />
-                      </div>
-                    </div>
-                    
-                    <div className="mb-6">
-                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Project Details</label>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
-                        <div>
-                          <label className="block text-xs font-bold text-gray-500 mb-1">Total Square Footage</label>
-                          <div className="relative">
-                            <input type="number" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50 pr-12" placeholder="e.g. 2500" />
-                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">SQFT</span>
-                          </div>
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-gray-500 mb-1">Panel Profile Needed</label>
-                          <select className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50">
-                            <option>Standing Seam (Concealed Fastener)</option>
-                            <option>5V Crimp</option>
-                            <option>Corrugated Metal Panel</option>
-                            <option>Not Sure / Need Recommendation</option>
-                          </select>
-                        </div>
-                      </div>
-                      
-                      <label className="block text-xs font-bold text-gray-500 mb-1">Required Materials List (Check all that apply)</label>
-                      <div className="grid grid-cols-2 gap-2 mb-4 bg-gray-50 p-4 rounded-md border border-gray-200">
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Main Roof Panels</label>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Ridge Cap Flashing</label>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Eave Drip Edge</label>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Valley Flashing</label>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Z-Closures</label>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="rounded text-primary focus:ring-primary/20" defaultChecked /> Fasteners & Sealants</label>
-                      </div>
-                      
-                      <label className="block text-xs font-bold text-gray-500 mb-1">Upload Blueprints / Roof Sketch</label>
-                      <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center hover:bg-gray-50 hover:border-primary transition-colors cursor-pointer bg-gray-50">
-                        <FileText className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                        <p className="text-sm font-medium text-gray-600">Click to upload or drag and drop</p>
-                        <p className="text-xs text-gray-400 mt-1">PDF, JPG, PNG up to 10MB</p>
-                      </div>
-                    </div>
-                    
-                    <button className="w-full bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-4 rounded-md shadow-md transition-colors">
-                      Submit for Fabrication Quote
-                    </button>
-                  </form>
-                </div>
+              <div className="absolute inset-0 flex flex-col justify-center container mx-auto px-4 md:px-6">
+                <span className="inline-block bg-secondary text-primary font-bold text-sm uppercase px-4 py-1.5 rounded w-fit mb-6 tracking-wider shadow-sm">
+                  Direct Manufacturer
+                </span>
+                <h2 className="text-4xl md:text-6xl font-heading font-bold text-white uppercase tracking-tight max-w-3xl leading-tight">
+                  Premium Metal Roof Fabricators & Suppliers in Miami
+                </h2>
+                <p className="text-white/90 mt-6 max-w-2xl text-xl font-medium drop-shadow-md">
+                  Cut out the middleman. We roll-form and fabricate standing seam and corrugated panels directly at our Miami facility for contractors and distributors.
+                </p>
               </div>
             </div>
-          )}
-        </div>
+            
+            <div className="w-full bg-white border-b border-gray-200">
+              <div className="w-full py-16 px-4 md:px-8 lg:px-12 bg-gray-50 border-b border-gray-200 text-center">
+                <h3 className="text-3xl font-heading font-bold text-gray-900 mb-4 uppercase tracking-wider">Custom Roof Fabrication Quote</h3>
+                <div className="h-1 w-24 bg-secondary rounded-full mx-auto mb-6" />
+                <p className="text-gray-600 text-lg max-w-4xl mx-auto">
+                  Send us your project details, square footage, or upload your blueprints, and our estimating team will provide a comprehensive material takeoff and wholesale pricing quote.
+                </p>
+              </div>
+              
+              <form className="w-full p-6 md:p-12 lg:p-16 text-left" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                  
+                  {/* Left Column: Contact Info */}
+                  <div className="lg:col-span-4 space-y-6 bg-gray-50 p-8 rounded-xl border border-gray-200 h-fit">
+                    <h4 className="text-xl font-bold text-gray-900 uppercase tracking-wider border-b border-gray-200 pb-4 mb-6">1. Contact Information</h4>
+                    
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Company Name</label>
+                      <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white text-lg" placeholder="Contractor / Business Name" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Contact Person</label>
+                      <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white text-lg" placeholder="Full Name" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Phone</label>
+                      <input type="tel" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white text-lg" placeholder="(305) 555-0123" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Email</label>
+                      <input type="email" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white text-lg" placeholder="email@company.com" />
+                    </div>
+                  </div>
+                  
+                  {/* Right Column: Project Details & Upload */}
+                  <div className="lg:col-span-8 space-y-8">
+                    <h4 className="text-xl font-bold text-gray-900 uppercase tracking-wider border-b border-gray-200 pb-4 mb-6">2. Project Details</h4>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div>
+                        <label className="block text-sm font-bold text-gray-500 mb-2">Total Square Footage</label>
+                        <div className="relative">
+                          <input type="number" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white pr-16 text-lg border-2" placeholder="e.g. 2500" />
+                          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">SQFT</span>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-bold text-gray-500 mb-2">Panel Profile Needed</label>
+                        <select className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-4 bg-white text-lg border-2">
+                          <option>Standing Seam (Concealed Fastener)</option>
+                          <option>5V Crimp</option>
+                          <option>Corrugated Metal Panel</option>
+                          <option>Not Sure / Need Recommendation</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-bold text-gray-500 mb-3">Required Materials List (Check all that apply)</label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Main Roof Panels</span></label>
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Ridge Cap Flashing</span></label>
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Eave Drip Edge</span></label>
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Valley Flashing</span></label>
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Z-Closures</span></label>
+                        <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded transition-colors"><input type="checkbox" className="rounded text-primary focus:ring-primary/20 w-6 h-6" defaultChecked /> <span className="text-gray-800 font-medium text-lg">Fasteners & Sealants</span></label>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                      <div>
+                        <label className="block text-sm font-bold text-gray-500 mb-3">Upload Blueprints / Roof Sketch</label>
+                        <div className="border-2 border-dashed border-primary/30 rounded-lg p-8 text-center hover:bg-primary/5 hover:border-primary transition-colors cursor-pointer bg-gray-50">
+                          <FileText className="w-12 h-12 text-primary/50 mx-auto mb-4" />
+                          <p className="text-lg font-bold text-gray-700">Click to upload or drag and drop</p>
+                          <p className="text-sm text-gray-500 mt-2">PDF, JPG, PNG up to 10MB</p>
+                        </div>
+                      </div>
+                      
+                      <button className="w-full bg-primary hover:bg-primary/90 text-white text-xl font-bold uppercase tracking-wider py-6 rounded-lg shadow-lg transition-transform hover:-translate-y-0.5 h-fit">
+                        Submit for Fabrication Quote
+                      </button>
+                    </div>
+                  </div>
+                  
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
       </main>
       
       <Footer />
