@@ -16,7 +16,7 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  { id: 'durafence', name: 'Durafence Products', description: 'Premium aluminum fencing systems', image: '/images/product-durafence.png' },
+  { id: 'durafence', name: 'Metal Fence Products', description: 'Premium aluminum fencing systems', image: '/images/product-durafence.png' },
   { id: 'metal-roof', name: 'Metal Roof Products', description: 'Durable and energy-efficient roofing', image: '/images/product-roof.png' },
   { id: 'pergola', name: 'Pergola Equipment', description: 'Architectural aluminum pergolas', image: '/images/product-pergola.png' },
   { id: 'gutters', name: 'Seamless Gutters', description: 'Custom-fit water management', image: '/images/product-gutters.png' },

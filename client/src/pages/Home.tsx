@@ -7,6 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Search, ChevronRight, Menu, Package, FileText, Wrench, Calculator } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
 import { Link } from "wouter";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function Home() {
   const { quoteItems, isQuoteOpen, setIsQuoteOpen, addToQuote, updateQuantity, removeItem } = useQuote();
@@ -260,6 +266,98 @@ export default function Home() {
                 </div>
               )}
             </div>
+            {/* Blog & SEO Section */}
+            {!searchQuery && !activeCategory && (
+              <div className="mt-12 bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+                <div className="bg-primary text-white p-6">
+                  <h2 className="text-2xl font-bold uppercase tracking-tight">Metal Fence Supplies Miami & Wholesale Products</h2>
+                  <p className="text-primary-foreground/80 mt-2 max-w-3xl">
+                    Your premier source for commercial and residential metal fencing materials in South Florida. We manufacture and distribute high-quality aluminum and steel products directly to contractors.
+                  </p>
+                </div>
+                
+                <div className="p-6 md:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    {/* Industry Blog / News */}
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <FileText className="w-5 h-5 text-secondary" /> Industry Insights
+                      </h3>
+                      <div className="space-y-6">
+                        <article className="group cursor-pointer">
+                          <span className="text-xs font-bold text-secondary uppercase tracking-wider mb-1 block">New Product</span>
+                          <h4 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2 leading-tight">
+                            Why South Florida Contractors are Switching to Aluminum Privacy Fences
+                          </h4>
+                          <p className="text-gray-600 text-sm line-clamp-2">
+                            Discover the longevity and low-maintenance benefits that make powder-coated aluminum the top choice for coastal properties.
+                          </p>
+                          <span className="text-primary text-sm font-bold mt-2 inline-flex items-center group-hover:underline">
+                            Read Article <ChevronRight className="w-4 h-4 ml-1" />
+                          </span>
+                        </article>
+                        
+                        <div className="h-px w-full bg-gray-100" />
+                        
+                        <article className="group cursor-pointer">
+                          <span className="text-xs font-bold text-secondary uppercase tracking-wider mb-1 block">Installation Guide</span>
+                          <h4 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2 leading-tight">
+                            Best Practices for Anchoring Metal Posts in High-Velocity Hurricane Zones
+                          </h4>
+                          <p className="text-gray-600 text-sm line-clamp-2">
+                            A contractor's guide to meeting Miami-Dade county code requirements for freestanding aluminum structures and fences.
+                          </p>
+                          <span className="text-primary text-sm font-bold mt-2 inline-flex items-center group-hover:underline">
+                            Read Article <ChevronRight className="w-4 h-4 ml-1" />
+                          </span>
+                        </article>
+                      </div>
+                    </div>
+
+                    {/* FAQ Section */}
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <Package className="w-5 h-5 text-secondary" /> Contractor FAQ
+                      </h3>
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="faq-1" className="border-gray-200">
+                          <AccordionTrigger className="text-left font-bold text-gray-800 hover:text-primary hover:no-underline">
+                            Do you offer wholesale pricing for Metal Fence Products?
+                          </AccordionTrigger>
+                          <AccordionContent className="text-gray-600">
+                            Yes. We offer tiered wholesale pricing for licensed contractors and distributors in Miami and across South Florida. Simply add items to your quote, and our sales team will apply your professional discount based on volume.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="faq-2" className="border-gray-200">
+                          <AccordionTrigger className="text-left font-bold text-gray-800 hover:text-primary hover:no-underline">
+                            What is the lead time for custom aluminum extrusions?
+                          </AccordionTrigger>
+                          <AccordionContent className="text-gray-600">
+                            Because we manufacture locally in Miami, standard in-stock items can be picked up the same day. Custom lengths or specific powder-coat colors typically have a lead time of 3-5 business days.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="faq-3" className="border-gray-200">
+                          <AccordionTrigger className="text-left font-bold text-gray-800 hover:text-primary hover:no-underline">
+                            Do you deliver Metal Fence Supplies directly to job sites?
+                          </AccordionTrigger>
+                          <AccordionContent className="text-gray-600">
+                            Absolutely. We run daily delivery routes throughout Miami-Dade, Broward, and Palm Beach counties using our own fleet of flatbed trucks equipped to handle 24-foot extrusions safely.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="faq-4" className="border-gray-200 border-b-0">
+                          <AccordionTrigger className="text-left font-bold text-gray-800 hover:text-primary hover:no-underline">
+                            Are your products Miami-Dade NOA approved?
+                          </AccordionTrigger>
+                          <AccordionContent className="text-gray-600">
+                            Many of our structural components and complete systems carry Miami-Dade Notice of Acceptance (NOA) or Florida Product Approval for use in High Velocity Hurricane Zones (HVHZ). Check individual product specifications for exact engineering details.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </main>
