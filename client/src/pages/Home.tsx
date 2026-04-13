@@ -79,6 +79,33 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Hero Factory Banner */}
+        {!searchQuery && !activeCategory && (
+          <div className="w-full relative h-64 md:h-96 lg:h-[400px] overflow-hidden bg-gray-900 border-b border-gray-200">
+            <div className="absolute inset-0">
+              <img 
+                src="/images/home-hero-banner.png" 
+                alt="Steelpower USA Manufacturing Facilities for Metal Fence, Roof, and Pergolas" 
+                className="w-full h-full object-cover object-center opacity-50"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent" />
+            </div>
+            <div className="absolute inset-0 flex flex-col justify-end container mx-auto px-4 md:px-6 pb-10 md:pb-16 z-10">
+              <div className="max-w-3xl">
+                <span className="inline-block bg-secondary text-primary font-bold text-xs md:text-sm uppercase px-3 py-1.5 rounded mb-4 tracking-wider shadow-sm">
+                  Direct Manufacturer
+                </span>
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-heading font-bold text-white uppercase tracking-tight leading-tight drop-shadow-lg mb-4">
+                  Miami's Premier Metal Fabricator
+                </h1>
+                <p className="text-gray-200 text-lg md:text-xl font-medium drop-shadow-md max-w-2xl">
+                  We roll-form and extrude metal fence systems, standing seam roofing, and architectural pergolas locally for South Florida contractors.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="container mx-auto px-4 py-6 flex-grow flex flex-col lg:flex-row gap-6">
           {/* Left Sidebar - Categories (Desktop) */}
           <aside className="hidden lg:block w-64 shrink-0">

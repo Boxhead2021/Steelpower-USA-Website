@@ -30,3 +30,9 @@ id = "sLROPDgMW1OY9RKZXUlta"
 uri = "file://client/public/images/aluminum-factory.png"
 type = "image"
 title = "Aluminum extrusion factory banner"
+
+[[generated]]
+id = "rDURHc6Xib4VvAVmxxchR"
+uri = "file://client/public/images/home-hero-banner.png"
+type = "image"
+title = "Split banner with three factories"
