@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "CJMKordiuBbaJEv4DLyeF"
+uri = "file://client/public/images/metal-roof-factory.png"
+type = "image"
+title = "Metal roof fabrication factory banner"
