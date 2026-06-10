@@ -21,15 +21,23 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
 
           {/* Desktop Nav */}
           <div className="hidden xl:flex items-center gap-6 flex-wrap justify-center flex-1 px-4">
-            {categories.map(cat => (
-              <Link 
-                key={cat.id} 
-                href={`/category/${cat.id}`}
-                className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer"
-              >
-                {cat.name}
-              </Link>
-            ))}
+            {/* Products Dropdown */}
+            <div className="relative group py-6">
+              <span className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer flex items-center gap-1">
+                Products <ChevronDown className="h-3 w-3" />
+              </span>
+              <div className="absolute left-1/2 -translate-x-1/2 top-[70%] mt-2 w-64 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                {categories.map(cat => (
+                  <Link 
+                    key={cat.id} 
+                    href={`/category/${cat.id}`}
+                    className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors uppercase"
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
             
             {/* Services Dropdown */}
             <div className="relative group py-6">
@@ -37,10 +45,10 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
                 Services <ChevronDown className="h-3 w-3" />
               </span>
               <div className="absolute left-1/2 -translate-x-1/2 top-[70%] mt-2 w-56 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <Link href="/service/powder-coating" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors">
+                <Link href="/service/powder-coating" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors uppercase">
                   Powder Coating
                 </Link>
-                <Link href="/service/welding" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary transition-colors">
+                <Link href="/service/welding" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary transition-colors uppercase">
                   Welding & Fabrication
                 </Link>
               </div>
