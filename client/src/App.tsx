@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProductDetails from "@/pages/ProductDetails";
 import CategoryDetails from "@/pages/CategoryDetails";
+import ServiceDetails from "@/pages/ServiceDetails";
 import { QuoteProvider } from "@/context/QuoteContext";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/category/:id" component={CategoryDetails} />
       <Route path="/product/:id" component={ProductDetails} />
+      <Route path="/service/:id" component={ServiceDetails} />
       <Route component={NotFound} />
     </Switch>
   );

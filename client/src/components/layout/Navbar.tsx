@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Hammer, FileText } from "lucide-react";
+import { Menu, X, Hammer, FileText, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/data/products";
@@ -30,6 +30,21 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
                 {cat.name}
               </Link>
             ))}
+            
+            {/* Services Dropdown */}
+            <div className="relative group py-6">
+              <span className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer flex items-center gap-1">
+                Services <ChevronDown className="h-3 w-3" />
+              </span>
+              <div className="absolute left-1/2 -translate-x-1/2 top-[70%] mt-2 w-56 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <Link href="/service/powder-coating" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors">
+                  Powder Coating
+                </Link>
+                <Link href="/service/welding" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary transition-colors">
+                  Welding & Fabrication
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="hidden md:flex items-center gap-4 shrink-0">
@@ -76,18 +91,36 @@ export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: 
       {/* Mobile Nav */}
       {isOpen && (
         <div className="xl:hidden border-t border-primary-foreground/10 bg-primary absolute w-full top-20 shadow-xl z-40 max-h-[calc(100vh-5rem)] overflow-y-auto">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+          <div className="container mx-auto px-4 py-4 flex flex-col gap-2">
+            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 mt-2">Products</div>
             {categories.map(cat => (
               <Link 
                 key={cat.id} 
                 href={`/category/${cat.id}`}
                 onClick={() => setIsOpen(false)}
-                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white border-b border-white/5 block cursor-pointer" 
+                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer" 
               >
                 {cat.name}
               </Link>
             ))}
-            <a href="#contact" className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-2 text-white" onClick={() => setIsOpen(false)}>
+            
+            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 mt-4">Services</div>
+            <Link 
+              href="/service/powder-coating"
+              onClick={() => setIsOpen(false)}
+              className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer pl-4 border-l-2 border-secondary" 
+            >
+              Powder Coating
+            </Link>
+            <Link 
+              href="/service/welding"
+              onClick={() => setIsOpen(false)}
+              className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer pl-4 border-l-2 border-secondary" 
+            >
+              Welding & Fabrication
+            </Link>
+
+            <a href="#contact" className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-4 text-white mt-2" onClick={() => setIsOpen(false)}>
               Contact
             </a>
           </div>

@@ -72,3 +72,15 @@ id = "15feX3c9W3KcUHFAayj_I"
 uri = "file://client/public/images/miami-aluminum.png"
 type = "image"
 title = "Miami aluminum extrusions"
+
+[[generated]]
+id = "vbatPJVu2LOiX57eQqi2y"
+uri = "file://client/public/images/powder-coating.png"
+type = "image"
+title = "Miami powder coating facility"
+
+[[generated]]
+id = "IsNiHN_FIxhtAzFrJavvw"
+uri = "file://client/public/images/welding-service.png"
+type = "image"
+title = "Miami aluminum welding"
