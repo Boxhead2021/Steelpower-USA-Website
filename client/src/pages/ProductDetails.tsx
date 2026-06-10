@@ -334,6 +334,277 @@ export default function ProductDetails(props: { params?: { id?: string } }) {
               </div>
             </div>
           )}
+
+          {/* Localized Miami SEO Sections based on Category */}
+          {category?.id === 'durafence' && (
+            <div className="mt-16 mb-8 w-full bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="w-full lg:w-2/5 relative min-h-[300px]">
+                  <img 
+                    src="/images/miami-durafence.png" 
+                    alt={`Miami ${product.name} Installation`} 
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <span className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded inline-block mb-2 shadow-sm">
+                      Miami-Dade NOA Approved
+                    </span>
+                    <h3 className="text-2xl font-bold font-heading uppercase leading-tight drop-shadow-md">
+                      Local Miami Manufacturer
+                    </h3>
+                  </div>
+                </div>
+                <div className="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 uppercase tracking-tight font-heading">
+                    Premium Miami Metal Fence Products
+                  </h2>
+                  <div className="h-1 w-16 bg-secondary rounded-full mb-6" />
+                  <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                    Steelpower USA is your trusted local source for <strong className="text-primary">DuraFence products</strong> in Miami and South Florida. By manufacturing our <strong className="text-primary">{product.name}</strong> directly at our Miami facility, we bypass the middleman to provide contractors and distributors with superior quality aluminum fencing at true wholesale prices.
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Locally Manufactured</strong> in Miami, Florida</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Hurricane-Ready</strong> engineering for high-velocity zones</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Same-Day Pickup</strong> available for in-stock items</span>
+                    </li>
+                  </ul>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-6"
+                      onClick={() => setIsQuoteOpen(true)}
+                    >
+                      Request Contractor Pricing
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category?.id === 'metal-roof' && (
+            <div className="mt-16 mb-8 w-full bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="w-full lg:w-2/5 relative min-h-[300px]">
+                  <img 
+                    src="/images/miami-metal-roof.png" 
+                    alt={`Miami ${product.name} Installation`} 
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <span className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded inline-block mb-2 shadow-sm">
+                      Florida Product Approved
+                    </span>
+                    <h3 className="text-2xl font-bold font-heading uppercase leading-tight drop-shadow-md">
+                      Miami Roll-Forming Facility
+                    </h3>
+                  </div>
+                </div>
+                <div className="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 uppercase tracking-tight font-heading">
+                    Miami Metal Roofing Supplies
+                  </h2>
+                  <div className="h-1 w-16 bg-secondary rounded-full mb-6" />
+                  <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                    Steelpower USA provides top-tier <strong className="text-primary">{product.name}</strong> solutions for Miami roofing contractors. We roll-form custom lengths directly at our South Florida manufacturing plant, ensuring rapid turnaround times and precision quality for standing seam and corrugated projects.
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Custom Roll-Forming</strong> to exact project specifications</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>HVHZ Compliant</strong> for Miami-Dade building codes</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Direct-to-Site Delivery</strong> across South Florida</span>
+                    </li>
+                  </ul>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-6"
+                      onClick={() => setIsQuoteOpen(true)}
+                    >
+                      Request Roof Takeoff Quote
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category?.id === 'pergola' && (
+            <div className="mt-16 mb-8 w-full bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="w-full lg:w-2/5 relative min-h-[300px]">
+                  <img 
+                    src="/images/miami-pergola.png" 
+                    alt={`Miami ${product.name} Installation`} 
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <span className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded inline-block mb-2 shadow-sm">
+                      Architectural Grade
+                    </span>
+                    <h3 className="text-2xl font-bold font-heading uppercase leading-tight drop-shadow-md">
+                      Miami Aluminum Extrusions
+                    </h3>
+                  </div>
+                </div>
+                <div className="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 uppercase tracking-tight font-heading">
+                    Miami Aluminum Pergola Systems
+                  </h2>
+                  <div className="h-1 w-16 bg-secondary rounded-full mb-6" />
+                  <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                    Elevate South Florida outdoor living spaces with Steelpower USA's architectural pergola systems. We supply Miami contractors with premium <strong className="text-primary">{product.name}</strong> components, engineered to withstand coastal weather while providing modern, luxurious shade solutions.
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Heavy-Duty Extrusions</strong> manufactured locally</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Coastal Weather Resistant</strong> powder-coated finish</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Complete Hardware Kits</strong> for streamlined installation</span>
+                    </li>
+                  </ul>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-6"
+                      onClick={() => setIsQuoteOpen(true)}
+                    >
+                      Request Project Quote
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category?.id === 'gutters' && (
+            <div className="mt-16 mb-8 w-full bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="w-full lg:w-2/5 relative min-h-[300px]">
+                  <img 
+                    src="/images/miami-gutters.png" 
+                    alt={`Miami ${product.name} Installation`} 
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <span className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded inline-block mb-2 shadow-sm">
+                      Commercial Quality
+                    </span>
+                    <h3 className="text-2xl font-bold font-heading uppercase leading-tight drop-shadow-md">
+                      Seamless Water Management
+                    </h3>
+                  </div>
+                </div>
+                <div className="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 uppercase tracking-tight font-heading">
+                    Miami Seamless Gutter Supplies
+                  </h2>
+                  <div className="h-1 w-16 bg-secondary rounded-full mb-6" />
+                  <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                    Protect Miami properties from tropical downpours with Steelpower USA's professional gutter systems. We supply installers with high-capacity <strong className="text-primary">{product.name}</strong> and comprehensive accessories, ensuring reliable water management for South Florida's extreme weather.
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>High-Capacity Profiles</strong> designed for tropical rain</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Complete Accessory Line</strong> including downspouts & hangers</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Contractor Wholesale Pricing</strong> available</span>
+                    </li>
+                  </ul>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-6"
+                      onClick={() => setIsQuoteOpen(true)}
+                    >
+                      View Wholesale Rates
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category?.id === 'aluminum' && (
+            <div className="mt-16 mb-8 w-full bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="w-full lg:w-2/5 relative min-h-[300px]">
+                  <img 
+                    src="/images/miami-aluminum.png" 
+                    alt={`Miami ${product.name} Installation`} 
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <span className="bg-secondary text-primary font-bold text-xs uppercase px-2 py-1 rounded inline-block mb-2 shadow-sm">
+                      Structural Grade
+                    </span>
+                    <h3 className="text-2xl font-bold font-heading uppercase leading-tight drop-shadow-md">
+                      Miami Extrusion Facility
+                    </h3>
+                  </div>
+                </div>
+                <div className="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 uppercase tracking-tight font-heading">
+                    Miami Aluminum Extrusions & Profiles
+                  </h2>
+                  <div className="h-1 w-16 bg-secondary rounded-full mb-6" />
+                  <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                    Steelpower USA is Miami's premier source for structural and architectural <strong className="text-primary">{product.name}</strong>. From custom fabricators to large-scale commercial contractors, we supply precision-extruded aluminum profiles designed to meet the rigorous demands of South Florida construction.
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Extensive Profile Catalog</strong> for diverse applications</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Precision Tolerances</strong> ensuring perfect fit and finish</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-700">
+                      <CheckCircle2 className="w-5 h-5 text-secondary shrink-0" />
+                      <span><strong>Local Stock Availability</strong> for rapid fulfillment</span>
+                    </li>
+                  </ul>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider py-6"
+                      onClick={() => setIsQuoteOpen(true)}
+                    >
+                      Request Bulk Pricing
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </main>
       

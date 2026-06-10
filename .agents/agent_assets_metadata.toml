@@ -36,3 +36,39 @@ id = "rDURHc6Xib4VvAVmxxchR"
 uri = "file://client/public/images/home-hero-banner.png"
 type = "image"
 title = "Split banner with three factories"
+
+[[generated]]
+id = "8R6ErhskaWDUI_2Iegv4W"
+uri = "file://client/public/images/miami-durafence.png"
+type = "image"
+title = "Miami Durafence Installation"
+
+[[generated]]
+id = "3_m7s9f9YU67_y3Jz4Wds"
+uri = "file://client/public/images/miami-skyline.png"
+type = "image"
+title = "Miami skyline skyline"
+
+[[generated]]
+id = "TkwtqCgtk2AVNxMYqzvPZ"
+uri = "file://client/public/images/miami-metal-roof.png"
+type = "image"
+title = "Miami metal roof installation"
+
+[[generated]]
+id = "TyX37oeCiP3Bm5FMLBuFB"
+uri = "file://client/public/images/miami-pergola.png"
+type = "image"
+title = "Miami pergola installation"
+
+[[generated]]
+id = "pGZ8ocwnvYtYPl_UbWUbj"
+uri = "file://client/public/images/miami-gutters.png"
+type = "image"
+title = "Miami gutters installation"
+
+[[generated]]
+id = "15feX3c9W3KcUHFAayj_I"
+uri = "file://client/public/images/miami-aluminum.png"
+type = "image"
+title = "Miami aluminum extrusions"
