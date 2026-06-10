@@ -115,34 +115,50 @@ export default function ServiceDetails() {
               </div>
 
               <div className="w-full lg:w-1/2 p-8 md:p-12 bg-gray-50 flex flex-col justify-center">
-                <div className="bg-white p-8 md:p-12 rounded-xl shadow-sm border border-gray-200 text-center">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 uppercase tracking-wider">
+                <div className="bg-white p-8 md:p-12 rounded-xl shadow-sm border border-gray-200 text-left">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 uppercase tracking-wider text-center">
                     Request a Custom Quote
                   </h3>
-                  <p className="text-gray-600 mb-8 text-lg">
-                    Need pricing for your specific project? Contact our estimating team today for volume discounts and turnaround times.
+                  <p className="text-gray-600 mb-8 text-lg text-center">
+                    Need pricing for your specific project? Fill out the form below and our estimating team will contact you.
                   </p>
                   
-                  <div className="space-y-4 max-w-md mx-auto">
-                    <Button 
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-lg uppercase tracking-wider py-8 flex items-center justify-center gap-2 shadow-md transition-transform hover:-translate-y-0.5"
-                      onClick={() => setIsQuoteOpen(true)}
-                    >
-                      <FileText className="w-6 h-6" />
-                      Open Quote Builder
-                    </Button>
-                    
-                    <div className="relative flex items-center py-6">
-                      <div className="flex-grow border-t border-gray-200"></div>
-                      <span className="flex-shrink-0 mx-4 text-gray-400 font-bold uppercase text-sm tracking-wider">Or call us direct</span>
-                      <div className="flex-grow border-t border-gray-200"></div>
+                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert("Quote request submitted!"); }}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Company Name</label>
+                        <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="Business Name" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Contact Name</label>
+                        <input type="text" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="Full Name" />
+                      </div>
                     </div>
-
-                    <a href="tel:+13055550123" className="flex items-center justify-center gap-3 w-full border-2 border-primary text-primary hover:bg-primary/5 font-bold text-2xl py-6 rounded-md transition-colors">
-                      <PhoneCall className="w-6 h-6" />
-                      (305) 555-0123
-                    </a>
-                  </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Phone</label>
+                        <input type="tel" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="(305) 555-0123" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Email</label>
+                        <input type="email" className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50" placeholder="email@company.com" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-2">Project Details & Scope</label>
+                      <textarea 
+                        className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 p-3 bg-gray-50 min-h-[120px]" 
+                        placeholder="Please describe your project, timeline, and any specific requirements..."
+                      ></textarea>
+                    </div>
+                    
+                    <Button 
+                      type="submit"
+                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-lg uppercase tracking-wider py-6 mt-4 shadow-md transition-transform hover:-translate-y-0.5"
+                    >
+                      Submit Quote Request
+                    </Button>
+                  </form>
                 </div>
               </div>
             </div>
