@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Hammer, Phone, MapPin } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 
 export const Navbar = () => {
@@ -42,11 +42,12 @@ export const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <Hammer className="h-7 w-7 text-secondary" />
-            <span className="font-heading text-xl font-bold tracking-tighter uppercase text-white leading-none">
-              Steelpower <span className="text-secondary">USA</span>
-            </span>
+          <Link href="/" className="flex items-center shrink-0">
+            <img
+              src="/images/steelpower-logo.jpg"
+              alt="Steel Power USA"
+              className="h-12 w-12 rounded-full object-cover"
+            />
           </Link>
 
           {/* Desktop Nav */}

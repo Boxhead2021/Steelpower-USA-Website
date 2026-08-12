@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Hammer, Facebook, Instagram, Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone, Clock } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,11 +9,12 @@ export function Footer() {
 
           {/* Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Hammer className="h-6 w-6 text-secondary" />
-              <span className="font-heading text-xl font-bold tracking-tighter uppercase text-white">
-                Steelpower <span className="text-secondary">USA</span>
-              </span>
+            <div className="flex items-center">
+              <img
+                src="/images/steelpower-logo.jpg"
+                alt="Steel Power USA"
+                className="h-16 w-16 rounded-full object-cover"
+              />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
               Miami's premier aluminum and metal manufacturer & distributor. Serving South Florida contractors since 2005 with hurricane-rated fence, roofing, pergola, gutter, and aluminum profile products.
