@@ -5,34 +5,37 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import ProductDetails from "@/pages/ProductDetails";
-import CategoryDetails from "@/pages/CategoryDetails";
+import MetalFencePage from "@/pages/MetalFencePage";
+import MetalRoofPage from "@/pages/MetalRoofPage";
+import PergolaPage from "@/pages/PergolaPage";
+import GuttersPage from "@/pages/GuttersPage";
+import AluminumPage from "@/pages/AluminumPage";
+import ContactPage from "@/pages/ContactPage";
 import ServiceDetails from "@/pages/ServiceDetails";
-import { QuoteProvider } from "@/context/QuoteContext";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/category/:id" component={CategoryDetails} />
-      <Route path="/product/:id" component={ProductDetails} />
+      <Route path="/metal-fence" component={MetalFencePage} />
+      <Route path="/metal-roof" component={MetalRoofPage} />
+      <Route path="/pergola" component={PergolaPage} />
+      <Route path="/gutters" component={GuttersPage} />
+      <Route path="/aluminum" component={AluminumPage} />
+      <Route path="/contact" component={ContactPage} />
       <Route path="/service/:id" component={ServiceDetails} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <QuoteProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </QuoteProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
-
-export default App;

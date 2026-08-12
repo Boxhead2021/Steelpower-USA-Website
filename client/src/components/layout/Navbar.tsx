@@ -1,139 +1,125 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Hammer, FileText, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Hammer, Phone } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { categories } from "@/data/products";
 
-export function Navbar({ quoteItemCount = 0, onQuoteClick }: { quoteItemCount?: number, onQuoteClick?: () => void }) {
+export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [, setLocation] = useLocation();
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [location] = useLocation();
+
+  const navLinks = [
+    { href: "/metal-fence", label: "Metal Fence" },
+    { href: "/metal-roof", label: "Metal Roof" },
+    { href: "/pergola", label: "Pergola Products" },
+    { href: "/gutters", label: "Gutters" },
+    { href: "/aluminum", label: "Aluminum" },
+  ];
+
+  const isActive = (href: string) => location === href;
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border/10 bg-primary text-primary-foreground backdrop-blur-sm">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex h-20 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0">
-            <Hammer className="h-8 w-8 text-secondary" />
-            <span className="font-heading text-xl md:text-2xl font-bold tracking-tighter uppercase text-white hidden lg:inline-block">
+    <nav className="bg-primary sticky top-0 z-50 shadow-lg">
+      {/* Top bar */}
+      <div className="bg-primary/90 border-b border-white/10 hidden md:block">
+        <div className="container mx-auto px-4 flex justify-between items-center py-1.5">
+          <p className="text-xs text-white/70 font-medium">
+            Miami's Premier Metal Manufacturer & Distributor — Serving South Florida Contractors Since 2005
+          </p>
+          <a href="tel:+13055550100" className="flex items-center gap-1.5 text-secondary font-bold text-xs hover:text-white transition-colors">
+            <Phone className="h-3 w-3" /> (305) 555-0100
+          </a>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <Hammer className="h-7 w-7 text-secondary" />
+            <span className="font-heading text-xl font-bold tracking-tighter uppercase text-white leading-none">
               Steelpower <span className="text-secondary">USA</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden xl:flex items-center gap-6 flex-wrap justify-center flex-1 px-4">
-            {/* Products Dropdown */}
-            <div className="relative group py-6">
-              <span className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer flex items-center gap-1">
-                Products <ChevronDown className="h-3 w-3" />
-              </span>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[70%] mt-2 w-64 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                {categories.map(cat => (
-                  <Link 
-                    key={cat.id} 
-                    href={`/category/${cat.id}`}
-                    className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors uppercase"
-                  >
-                    {cat.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            
+          <div className="hidden xl:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors rounded ${
+                  isActive(link.href)
+                    ? "text-secondary bg-white/10"
+                    : "text-white hover:text-secondary hover:bg-white/5"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+
             {/* Services Dropdown */}
-            <div className="relative group py-6">
-              <span className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white whitespace-nowrap cursor-pointer flex items-center gap-1">
+            <div className="relative group">
+              <span className="flex items-center gap-1 px-3 py-2 text-xs font-bold uppercase tracking-wider text-white hover:text-secondary hover:bg-white/5 cursor-pointer rounded transition-colors">
                 Services <ChevronDown className="h-3 w-3" />
               </span>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[70%] mt-2 w-56 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <Link href="/service/powder-coating" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors uppercase">
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-52 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <Link href="/service/powder-coating" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary border-b border-gray-100 transition-colors uppercase tracking-wide">
                   Powder Coating
                 </Link>
-                <Link href="/service/welding" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary transition-colors uppercase">
+                <Link href="/service/welding" className="block px-4 py-3 text-sm font-bold text-gray-800 hover:bg-gray-50 hover:text-primary transition-colors uppercase tracking-wide">
                   Welding & Fabrication
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-4 shrink-0">
-            <a href="#contact" className="text-xs font-bold uppercase tracking-wider hover:text-secondary transition-colors text-white mr-4">
-              Contact
-            </a>
-            <Button 
-              variant="secondary" 
-              className="gap-2 font-bold uppercase relative text-primary"
-              onClick={onQuoteClick}
-            >
-              <FileText className="h-4 w-4" /> 
-              My Quote
-              {quoteItemCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shadow-sm">
-                  {quoteItemCount}
-                </span>
-              )}
-            </Button>
+          {/* CTA */}
+          <div className="hidden xl:flex items-center gap-3">
+            <Link href="/contact" className="text-xs font-bold uppercase tracking-wider text-white hover:text-secondary transition-colors">
+              Contact Us
+            </Link>
+            <Link href="/contact" className="bg-secondary text-primary text-xs font-bold uppercase px-4 py-2 rounded hover:bg-secondary/90 transition-colors tracking-wider">
+              Get a Quote
+            </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex items-center gap-4 xl:hidden">
-            <Button 
-              variant="secondary" 
-              size="icon" 
-              className="relative text-primary"
-              onClick={onQuoteClick}
-            >
-              <FileText className="h-4 w-4" />
-              {quoteItemCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">
-                  {quoteItemCount}
-                </span>
-              )}
-            </Button>
-            <button className="p-2 text-white" onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
+          {/* Mobile Toggle */}
+          <button className="xl:hidden p-2 text-white" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="xl:hidden border-t border-primary-foreground/10 bg-primary absolute w-full top-20 shadow-xl z-40 max-h-[calc(100vh-5rem)] overflow-y-auto">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-2">
-            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 mt-2">Products</div>
-            {categories.map(cat => (
-              <Link 
-                key={cat.id} 
-                href={`/category/${cat.id}`}
+        <div className="xl:hidden border-t border-white/10 bg-primary absolute w-full top-full shadow-xl z-40 max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
+            <div className="text-xs font-bold text-white/40 uppercase tracking-wider mb-2 mt-1 px-2">Products</div>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer" 
+                className={`text-sm font-bold uppercase tracking-wider py-3 border-b border-white/5 block px-2 transition-colors ${
+                  isActive(link.href) ? "text-secondary" : "text-white hover:text-secondary"
+                }`}
               >
-                {cat.name}
+                {link.label}
               </Link>
             ))}
-            
-            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 mt-4">Services</div>
-            <Link 
-              href="/service/powder-coating"
-              onClick={() => setIsOpen(false)}
-              className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer pl-4 border-l-2 border-secondary" 
-            >
+            <div className="text-xs font-bold text-white/40 uppercase tracking-wider mb-2 mt-4 px-2">Services</div>
+            <Link href="/service/powder-coating" onClick={() => setIsOpen(false)} className="text-sm font-bold uppercase tracking-wider py-3 text-white hover:text-secondary border-b border-white/5 block pl-4 border-l-2 border-secondary transition-colors">
               Powder Coating
             </Link>
-            <Link 
-              href="/service/welding"
-              onClick={() => setIsOpen(false)}
-              className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-3 text-white border-b border-white/5 block cursor-pointer pl-4 border-l-2 border-secondary" 
-            >
+            <Link href="/service/welding" onClick={() => setIsOpen(false)} className="text-sm font-bold uppercase tracking-wider py-3 text-white hover:text-secondary border-b border-white/5 block pl-4 border-l-2 border-secondary transition-colors">
               Welding & Fabrication
             </Link>
-
-            <a href="#contact" className="text-sm font-bold uppercase tracking-wider hover:text-secondary py-4 text-white mt-2" onClick={() => setIsOpen(false)}>
-              Contact
-            </a>
+            <Link href="/contact" onClick={() => setIsOpen(false)} className="mt-4 bg-secondary text-primary text-sm font-bold uppercase text-center py-3 rounded tracking-wider">
+              Contact Us / Get a Quote
+            </Link>
           </div>
         </div>
       )}
     </nav>
   );
-}
+};
