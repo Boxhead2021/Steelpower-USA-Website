@@ -11,6 +11,7 @@ import PergolaPage from "@/pages/PergolaPage";
 import GuttersPage from "@/pages/GuttersPage";
 import AluminumPage from "@/pages/AluminumPage";
 import ContactPage from "@/pages/ContactPage";
+import PowderCoatingPage from "@/pages/PowderCoatingPage";
 import ServiceDetails from "@/pages/ServiceDetails";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/gutters" component={GuttersPage} />
       <Route path="/aluminum" component={AluminumPage} />
       <Route path="/contact" component={ContactPage} />
+      <Route path="/service/powder-coating" component={PowderCoatingPage} />
       <Route path="/service/:id" component={ServiceDetails} />
       <Route component={NotFound} />
     </Switch>
