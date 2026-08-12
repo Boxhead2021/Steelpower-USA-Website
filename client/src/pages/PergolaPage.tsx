@@ -1,7 +1,8 @@
 import { Link } from "wouter";
+import { useState, useRef } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CheckCircle, ArrowRight, Phone, Sun, Wind, Settings, Star } from "lucide-react";
+import { CheckCircle, ArrowRight, Phone, Sun, Wind, Settings, Star, Upload, X, FileImage, CheckCircle2 } from "lucide-react";
 
 const sampleProducts = [
   {
@@ -48,6 +49,354 @@ const features = [
   { icon: Settings, title: "Smart Home Integration", desc: "Connect motorized pergola systems to Alexa, Google Home, or your smartphone for automated weather-responsive shade control." },
   { icon: Star, title: "Custom Fabrication", desc: "Every pergola project is unique. Our Miami team custom-cuts, fabricates, and powder coats to your exact dimensions and color spec." },
 ];
+
+function PergolaForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [form, setForm] = useState({
+    name: "", phone: "", email: "",
+    length: "", width: "", height: "",
+    installationType: "", panelType: "",
+    color: "", mountingSurface: "",
+    installation: "", comments: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
+  const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    const incoming = Array.from(e.target.files).filter((f) =>
+      ["image/jpeg", "image/png", "application/pdf"].includes(f.type)
+    );
+    setFiles((prev) => [...prev, ...incoming].slice(0, 10));
+    e.target.value = "";
+  };
+
+  const removeFile = (idx: number) =>
+    setFiles((prev) => prev.filter((_, i) => i !== idx));
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const labelClass = "block text-xs font-black uppercase tracking-widest text-gray-700 mb-1.5";
+  const inputClass =
+    "w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-emerald-800 focus:ring-1 focus:ring-emerald-800 transition-colors bg-white";
+
+  if (submitted) {
+    return (
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 max-w-2xl text-center">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-14">
+            <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-5" />
+            <h2 className="text-3xl font-black uppercase text-gray-900 mb-3">
+              Form Submitted! / ¡Formulario Enviado!
+            </h2>
+            <p className="text-gray-500 text-base max-w-md mx-auto mb-8">
+              Our Miami team will review your Pergola request and respond within 1 business day. /{" "}
+              Nuestro equipo de Miami revisará su solicitud y responderá en 1 día hábil.
+            </p>
+            <button
+              onClick={() => {
+                setSubmitted(false);
+                setFiles([]);
+                setForm({ name:"",phone:"",email:"",length:"",width:"",height:"",installationType:"",panelType:"",color:"",mountingSurface:"",installation:"",comments:"" });
+              }}
+              className="text-emerald-800 font-bold text-sm uppercase tracking-widest hover:text-secondary transition-colors"
+            >
+              Submit Another / Enviar Otro
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="py-20 bg-gray-50" id="pergola-form">
+      <div className="container mx-auto px-4 max-w-3xl">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <span className="inline-block bg-secondary text-primary font-black text-xs uppercase px-3 py-1.5 rounded tracking-widest mb-4">
+            Formulario 2 — Pergola
+          </span>
+          <h2 className="text-3xl md:text-4xl font-heading font-black uppercase text-gray-900 mb-3">
+            Request a Pergola Quote
+          </h2>
+          <p className="text-gray-500 text-base">
+            Fill out the form below and our Miami team will respond within 1 business day. /{" "}
+            <span className="italic">Complete el formulario y nuestro equipo responderá en 1 día hábil.</span>
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+
+          {/* ── SECTION 1: CONTACT ── */}
+          <div className="bg-emerald-950 px-8 py-4">
+            <h3 className="text-white font-black uppercase tracking-widest text-sm">
+              Section 1 — Contact Information / Información de Contacto
+            </h3>
+          </div>
+
+          <div className="px-8 py-8 space-y-5 border-b border-gray-100">
+            {/* Name */}
+            <div>
+              <label className={labelClass}>
+                Name / Nombre <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text" name="name" required
+                value={form.name} onChange={handleChange}
+                placeholder="John Doe / Juan García"
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-5">
+              {/* Phone */}
+              <div>
+                <label className={labelClass}>
+                  Phone / Teléfono <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="tel" name="phone" required
+                  value={form.phone} onChange={handleChange}
+                  placeholder="(305) 555-0000"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className={labelClass}>
+                  E-mail / Correo Electrónico <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email" name="email" required
+                  value={form.email} onChange={handleChange}
+                  placeholder="correo@ejemplo.com"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* ── SECTION 2: PROJECT ── */}
+          <div className="bg-emerald-950 px-8 py-4">
+            <h3 className="text-white font-black uppercase tracking-widest text-sm">
+              Section 2 — Project Information / Información del Proyecto
+            </h3>
+          </div>
+
+          <div className="px-8 py-8 space-y-6">
+
+            {/* Dimensions */}
+            <div>
+              <p className={labelClass}>Dimensions / Dimensiones (feet / pies)</p>
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { name: "length", label: "Length / Largo" },
+                  { name: "width",  label: "Width / Ancho"  },
+                  { name: "height", label: "Height / Alto"  },
+                ].map((field) => (
+                  <div key={field.name}>
+                    <label className="block text-xs font-bold text-gray-500 mb-1.5">
+                      {field.label}
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="number" min="0"
+                        name={field.name}
+                        value={form[field.name as keyof typeof form]}
+                        onChange={handleChange}
+                        placeholder="0"
+                        className={`${inputClass} pr-12`}
+                      />
+                      <span className="absolute inset-y-0 right-0 flex items-center pr-4 text-xs font-bold text-gray-400 pointer-events-none">
+                        ft
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-5">
+              {/* Type of Installation */}
+              <div>
+                <label className={labelClass}>
+                  Type of Installation / Tipo de Instalación
+                </label>
+                <select
+                  name="installationType"
+                  value={form.installationType}
+                  onChange={handleChange}
+                  className={inputClass}
+                >
+                  <option value="">Select / Seleccionar</option>
+                  <option value="freestanding">Freestanding / Independiente</option>
+                  <option value="attached">Attached / Adjunta</option>
+                </select>
+              </div>
+
+              {/* Type of Panels */}
+              <div>
+                <label className={labelClass}>
+                  Type of Panels / Tipo de Paneles
+                </label>
+                <select
+                  name="panelType"
+                  value={form.panelType}
+                  onChange={handleChange}
+                  className={inputClass}
+                >
+                  <option value="">Select / Seleccionar</option>
+                  <option value="interlocked">Interlocked</option>
+                  <option value="connector">Connector</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-5">
+              {/* Color */}
+              <div>
+                <label className={labelClass}>Color / Color</label>
+                <input
+                  type="text" name="color"
+                  value={form.color} onChange={handleChange}
+                  placeholder="e.g. Bronze / Bronce"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Mounting Surface */}
+              <div>
+                <label className={labelClass}>
+                  Mounting Surface / Superficie de Anclaje
+                </label>
+                <input
+                  type="text" name="mountingSurface"
+                  value={form.mountingSurface} onChange={handleChange}
+                  placeholder="e.g. Concrete / Concrete"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            {/* Need Installation */}
+            <div>
+              <label className={labelClass}>
+                Need Installation? / ¿Necesita Instalación?
+              </label>
+              <div className="flex gap-4 mt-1">
+                {[
+                  { value: "yes", label: "Yes / Sí" },
+                  { value: "no",  label: "No"       },
+                ].map((opt) => (
+                  <label
+                    key={opt.value}
+                    className={`flex items-center gap-2.5 cursor-pointer px-5 py-3 rounded-lg border-2 transition-all font-bold text-sm flex-1 justify-center ${
+                      form.installation === opt.value
+                        ? "border-emerald-800 bg-emerald-50 text-emerald-900"
+                        : "border-gray-200 text-gray-600 hover:border-gray-300"
+                    }`}
+                  >
+                    <input
+                      type="radio" name="installation" value={opt.value}
+                      checked={form.installation === opt.value}
+                      onChange={handleChange}
+                      className="accent-emerald-800"
+                    />
+                    {opt.label}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Comments */}
+            <div>
+              <label className={labelClass}>Comments / Comentarios</label>
+              <textarea
+                name="comments" rows={4}
+                value={form.comments} onChange={handleChange}
+                placeholder="Any additional details about your project... / Detalles adicionales sobre su proyecto..."
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+
+            {/* File Upload */}
+            <div>
+              <label className={labelClass}>
+                Upload Photos / Subir Fotos
+                <span className="ml-2 text-gray-400 normal-case font-medium tracking-normal">
+                  (JPG, PNG, PDF — optional / opcional)
+                </span>
+              </label>
+
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="mt-1 border-2 border-dashed border-gray-200 rounded-xl p-8 text-center cursor-pointer hover:border-emerald-800 hover:bg-emerald-50/40 transition-all group"
+              >
+                <Upload className="h-8 w-8 text-gray-300 group-hover:text-emerald-800 mx-auto mb-3 transition-colors" />
+                <p className="text-sm text-gray-500 font-medium">
+                  Click to upload / Haz clic para subir
+                </p>
+                <p className="text-xs text-gray-400 mt-1">JPG, PNG, PDF — max 10 files</p>
+                <input
+                  ref={fileInputRef} type="file"
+                  accept=".jpg,.jpeg,.png,.pdf"
+                  multiple onChange={handleFiles}
+                  className="hidden"
+                />
+              </div>
+
+              {files.length > 0 && (
+                <ul className="mt-3 space-y-2">
+                  {files.map((f, i) => (
+                    <li key={i} className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-lg px-4 py-2.5">
+                      <FileImage className="h-4 w-4 text-emerald-800 shrink-0" />
+                      <span className="text-sm text-gray-700 truncate flex-1">{f.name}</span>
+                      <span className="text-xs text-gray-400 shrink-0">
+                        {(f.size / 1024).toFixed(0)} KB
+                      </span>
+                      <button
+                        type="button" onClick={() => removeFile(i)}
+                        className="text-gray-400 hover:text-red-500 transition-colors ml-1"
+                        aria-label="Remove file"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Submit */}
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full flex items-center justify-center gap-2 bg-emerald-950 text-white font-black uppercase px-8 py-4 rounded-xl text-sm tracking-widest hover:bg-emerald-900 transition-colors shadow-sm"
+              >
+                <CheckCircle className="h-5 w-5" />
+                Submit Request / Enviar Solicitud
+              </button>
+              <p className="text-xs text-gray-400 text-center mt-3">
+                Fields marked <span className="text-red-500 font-bold">*</span> are required. /{" "}
+                Los campos marcados con <span className="text-red-500 font-bold">*</span> son obligatorios.
+              </p>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
 
 export default function PergolaPage() {
   return (
@@ -156,6 +505,9 @@ export default function PergolaPage() {
           </div>
         </div>
       </section>
+
+      {/* Pergola Quote Form */}
+      <PergolaForm />
 
       {/* CTA */}
       <section className="py-16 bg-emerald-950 text-white">
