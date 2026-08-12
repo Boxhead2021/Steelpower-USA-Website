@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Hammer, Phone } from "lucide-react";
+import { Menu, X, ChevronDown, Hammer, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 
 export const Navbar = () => {
@@ -22,9 +22,17 @@ export const Navbar = () => {
       {/* Top bar */}
       <div className="bg-primary/90 border-b border-white/10 hidden md:block">
         <div className="container mx-auto px-4 flex justify-between items-center py-1.5">
-          <p className="text-xs text-white/70 font-medium">
-            Miami's Premier Metal Manufacturer & Distributor — Serving South Florida Contractors Since 2005
-          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://maps.google.com/?q=18555+SW+109th+Ave,+Cutler+Bay,+FL+33157"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors text-xs font-medium"
+            >
+              <MapPin className="h-3 w-3 shrink-0" />
+              18555 SW 109th Ave, Cutler Bay, FL 33157
+            </a>
+          </div>
           <a href="tel:+13055550100" className="flex items-center gap-1.5 text-secondary font-bold text-xs hover:text-white transition-colors">
             <Phone className="h-3 w-3" /> (305) 555-0100
           </a>

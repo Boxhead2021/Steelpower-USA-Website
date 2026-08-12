@@ -75,8 +75,8 @@ export default function ContactPage() {
                     <div>
                       <div className="font-bold text-gray-900 text-sm uppercase tracking-wide mb-1">Address</div>
                       <p className="text-gray-500 text-sm leading-relaxed">
-                        5300 NW 79th Ave, Suite 100<br />
-                        Doral, FL 33166<br />
+                        18555 SW 109th Ave<br />
+                        Cutler Bay, FL 33157<br />
                         (Miami-Dade County)
                       </p>
                     </div>

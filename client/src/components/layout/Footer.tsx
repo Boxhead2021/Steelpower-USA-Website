@@ -51,7 +51,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-slate-400">
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                <span>5300 NW 79th Ave, Suite 100<br />Doral, FL 33166<br />(Miami-Dade County)</span>
+                <span>18555 SW 109th Ave<br />Cutler Bay, FL 33157</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-secondary shrink-0" />
